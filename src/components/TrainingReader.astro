@@ -32,12 +32,12 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
 <training-progress data-course-id={courseId}>
   <div class="reader">
     <header class="topbar">
-      <a class="wordmark" href="/" aria-label="Strona główna szkoleń"
+      <a class="wordmark" href="/" aria-label="Training home"
         >TB<span>.</span></a
       >
       <TrainingBreadcrumbs {courseTitle} {courseHref} {lessonTitle} />
       <a class="all-courses" href="/"
-        >Wszystkie kursy <span aria-hidden="true">-&gt;</span></a
+        >All courses <span aria-hidden="true">-&gt;</span></a
       >
     </header>
 
@@ -48,7 +48,7 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
         <header class="lesson-heading">
           <p class="lesson-kicker">
             {courseTitle}
-            <span>/</span> Lekcja {String(activeIndex + 1).padStart(2, "0")}
+            <span>/</span> Lesson {String(activeIndex + 1).padStart(2, "0")}
           </p>
           <h1>{lessonTitle}</h1>
         </header>
@@ -56,12 +56,12 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
           <slot />
         </article>
         <TrainingCompletion {lessonId} />
-        <nav class="lesson-nav" aria-label="Nawigacja lekcji">
+        <nav class="lesson-nav" aria-label="Lesson navigation">
           {
             previousLesson ? (
               <a href={previousLesson.href}>
                 <>
-                  <span>Poprzednia</span>
+                  <span>Previous</span>
                   <strong>{previousLesson.title}</strong>
                 </>
               </a>
@@ -73,7 +73,7 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
             nextLesson ? (
               <a class="next" href={nextLesson.href}>
                 <>
-                  <span>Następna</span>
+                  <span>Next</span>
                   <strong>{nextLesson.title}</strong>
                 </>
               </a>

@@ -11,13 +11,13 @@ interface Props {
 const { courseTitle, lessons, activeLessonId } = Astro.props;
 ---
 
-<aside class="sidebar" aria-label="Nawigacja kursu">
+<aside class="sidebar" aria-label="Course navigation">
   <div class="sidebar-heading">
-    <span class="eyebrow">Program kursu</span>
+    <span class="eyebrow">Course contents</span>
     <h2>{courseTitle}</h2>
   </div>
   <CourseProgress total={lessons.length} />
-  <nav aria-label="Lekcje">
+  <nav aria-label="Lessons">
     <ol>
       {
         lessons.map((lesson, index) => (

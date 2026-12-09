@@ -8,9 +8,9 @@ interface Props {
 const { courseTitle, courseHref, lessonTitle } = Astro.props;
 ---
 
-<nav class="breadcrumbs" aria-label="Okruszki nawigacyjne">
+<nav class="breadcrumbs" aria-label="Breadcrumb navigation">
   <ol>
-    <li><a href="/">Szkolenia</a></li>
+    <li><a href="/">Courses</a></li>
     <li><a href={courseHref}>{courseTitle}</a></li>
     <li aria-current="page">{lessonTitle}</li>
   </ol>
