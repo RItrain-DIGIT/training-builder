@@ -17,14 +17,14 @@ const courses = courseSlugs.map((slug) => {
     description:
       firstLesson.data.courseDescription ??
       firstLesson.data.description ??
-      "Kurs oparty na materiałach Markdown.",
+      "A course built from Markdown materials.",
     lessonCount: lessons.length,
     href: lessonHref(firstLesson),
   };
 });
 ---
 
-<html lang="pl">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -39,30 +39,30 @@ const courses = courseSlugs.map((slug) => {
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <title>Szkolenia</title>
+    <title>Training courses</title>
   </head>
   <body>
     <header class="topbar">
       <a class="wordmark" href="/">TB<span>.</span></a>
-      <span class="topbar-label">Biblioteka materiałów</span>
+      <span class="topbar-label">Training library</span>
       <span class="course-total"
-        >KURSY / {String(courses.length).padStart(2, "0")}</span
+        >COURSES / {String(courses.length).padStart(2, "0")}</span
       >
     </header>
 
     <main>
       <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">Centrum nauki <span> / </span> Materiały</p>
-        <h1 id="page-title">Szkolenia</h1>
+        <p class="eyebrow">Learning <span> / </span> Materials</p>
+        <h1 id="page-title">Training courses</h1>
         <p class="intro-copy">
-          Wybierz kurs i kontynuuj naukę we własnym tempie.
+          Choose a course and learn at your own pace.
         </p>
       </section>
 
-      <section class="catalog" aria-label="Dostępne kursy">
+      <section class="catalog" aria-label="Available courses">
         <div class="catalog-heading">
-          <span>Kurs</span>
-          <span>Zakres</span>
+          <span>Course</span>
+          <span>Overview</span>
           <span></span>
         </div>
         {
@@ -77,7 +77,7 @@ const courses = courseSlugs.map((slug) => {
                   <span>{course.description}</span>
                 </span>
                 <span class="lesson-count">
-                  {String(course.lessonCount).padStart(2, "0")} lekcji
+                  {String(course.lessonCount).padStart(2, "0")} lessons
                 </span>
                 <span class="course-action" aria-hidden="true">
                   -&gt;
@@ -86,8 +86,8 @@ const courses = courseSlugs.map((slug) => {
             ))
           ) : (
             <p class="empty">
-              Nie znaleziono plików Markdown. Ustaw zmienną{" "}
-              <code>TRAININGS_DIR</code> na katalog z kursami.
+              No Markdown files found. Set <code>TRAININGS_DIR</code> to the
+              directory containing your courses.
             </p>
           )
         }
@@ -95,7 +95,7 @@ const courses = courseSlugs.map((slug) => {
 
       <footer>
         <span>TRAINING BUILDER</span>
-        <span>Materiały statyczne · postęp zapisany w tej przeglądarce</span>
+        <span>Static content · progress saved in this browser</span>
       </footer>
     </main>
   </body>
