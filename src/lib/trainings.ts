@@ -8,6 +8,12 @@ export interface TrainingLink {
   href: string;
 }
 
+export interface OutlineHeading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
 export function courseSlug(entry: TrainingEntry): string {
   return entry.id.includes("/") ? entry.id.split("/")[0] : "course";
 }

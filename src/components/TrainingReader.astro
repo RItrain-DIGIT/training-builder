@@ -1,10 +1,9 @@
 ---
-import CourseProgress from "./CourseProgress.astro";
 import TrainingBreadcrumbs from "./TrainingBreadcrumbs.astro";
 import TrainingCompletion from "./TrainingCompletion.astro";
-import TrainingOutline, { type OutlineHeading } from "./TrainingOutline.astro";
+import TrainingOutline from "./TrainingOutline.astro";
 import TrainingSidebar from "./TrainingSidebar.astro";
-import type { TrainingLink } from "../lib/trainings";
+import type { OutlineHeading, TrainingLink } from "../lib/trainings";
 
 interface Props {
   courseId: string;
