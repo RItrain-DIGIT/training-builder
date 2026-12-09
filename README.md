@@ -87,3 +87,47 @@ const headings = [{ depth: 2, slug: 'first-steps', text: 'First steps' }];
 The reader composes `TrainingBreadcrumbs`, `TrainingSidebar`, `CourseProgress`, `TrainingCompletion`, and `TrainingOutline`. They are also exported individually from `training-builder/components`. Completion state is stored per course and lesson in the browser's `localStorage`; no account or server is required.
 
 The components use scoped Astro styles and can be themed with inherited CSS variables, including `--training-paper`, `--training-ink`, `--training-muted`, `--training-accent`, `--training-complete`, `--training-border`, `--training-font`, and `--training-mono`.
+
+## Astro content collection
+
+When using the components in an Astro app, the host app owns its content
+collection, routes, and page layout. Define a collection named `trainings` so
+the app can load Markdown lessons with Astro's content API. For example, add
+this to `src/content.config.ts`:
+
+```ts
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const trainings = defineCollection({
+  loader: glob({
+    base: './src/content/trainings',
+    pattern: '**/*.md',
+    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+  }),
+  schema: z.object({
+    title: z.string().optional(),
+    description: z.string().optional(),
+    courseTitle: z.string().optional(),
+    courseDescription: z.string().optional(),
+    order: z.number().optional(),
+  }),
+});
+
+export const collections = { trainings };
+```
+
+Organize files so their paths identify the course and lesson, for example
+`src/content/trainings/astro-basics/intro.md`. The ID generated above will be
+`astro-basics/intro`; a file named `index.md` keeps the `index` lesson segment
+(for example, `astro-basics/index`). The reader uses these IDs to distinguish
+courses and lessons. The frontmatter fields are optional; without `title`, the
+lesson title is derived from its filename.
+
+In your own Astro routes, use `getCollection('trainings')` to load entries and
+Astro's `render(entry)` to get the rendered content and headings. Build lesson
+links for your app's URL structure and pass the current lesson, course details,
+navigation links, and headings to `TrainingReader`, placing the rendered
+content in its default slot as shown above. This keeps content loading and
+routing in your app while reusing the reader UI from this package.
