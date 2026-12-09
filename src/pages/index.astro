@@ -1,295 +1,330 @@
 ---
-import { getTrainingEntries, courseSlug, courseTitle, getCourseLessons, lessonHref } from '../lib/trainings';
+import {
+  getTrainingEntries,
+  courseSlug,
+  courseTitle,
+  getCourseLessons,
+  lessonHref,
+} from "../lib/trainings.ts";
 
 const entries = await getTrainingEntries();
 const courseSlugs = [...new Set(entries.map(courseSlug))];
 const courses = courseSlugs.map((slug) => {
-	const lessons = getCourseLessons(entries, slug);
-	const firstLesson = lessons[0];
-	return {
-		title: courseTitle(firstLesson),
-		description: firstLesson.data.courseDescription ?? firstLesson.data.description ?? 'Kurs oparty na materiałach Markdown.',
-		lessonCount: lessons.length,
-		href: lessonHref(firstLesson),
-	};
+  const lessons = getCourseLessons(entries, slug);
+  const firstLesson = lessons[0];
+  return {
+    title: courseTitle(firstLesson),
+    description:
+      firstLesson.data.courseDescription ??
+      firstLesson.data.description ??
+      "Kurs oparty na materiałach Markdown.",
+    lessonCount: lessons.length,
+    href: lessonHref(firstLesson),
+  };
 });
 ---
 
 <html lang="pl">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-		<title>Szkolenia</title>
-	</head>
-	<body>
-		<header class="topbar">
-			<a class="wordmark" href="/">TB<span>.</span></a>
-			<span class="topbar-label">Biblioteka materiałów</span>
-			<span class="course-total">KURSY / {String(courses.length).padStart(2, '0')}</span>
-		</header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>Szkolenia</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="/">TB<span>.</span></a>
+      <span class="topbar-label">Biblioteka materiałów</span>
+      <span class="course-total"
+        >KURSY / {String(courses.length).padStart(2, "0")}</span
+      >
+    </header>
 
-		<main>
-			<section class="intro" aria-labelledby="page-title">
-				<p class="eyebrow">Centrum nauki <span> / </span> Materiały</p>
-				<h1 id="page-title">Szkolenia</h1>
-				<p class="intro-copy">Wybierz kurs i kontynuuj naukę we własnym tempie.</p>
-			</section>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Centrum nauki <span> / </span> Materiały</p>
+        <h1 id="page-title">Szkolenia</h1>
+        <p class="intro-copy">
+          Wybierz kurs i kontynuuj naukę we własnym tempie.
+        </p>
+      </section>
 
-			<section class="catalog" aria-label="Dostępne kursy">
-				<div class="catalog-heading">
-					<span>Kurs</span>
-					<span>Zakres</span>
-					<span></span>
-				</div>
-				{courses.length ? courses.map((course, index) => (
-					<a class="course-row" href={course.href}>
-						<span class="course-number">{String(index + 1).padStart(2, '0')}</span>
-						<span class="course-info">
-							<strong>{course.title}</strong>
-							<span>{course.description}</span>
-						</span>
-						<span class="lesson-count">{String(course.lessonCount).padStart(2, '0')} lekcji</span>
-						<span class="course-action" aria-hidden="true">-&gt;</span>
-					</a>
-				)) : (
-					<p class="empty">Nie znaleziono plików Markdown. Ustaw zmienną <code>TRAININGS_DIR</code> na katalog z kursami.</p>
-				)}
-			</section>
+      <section class="catalog" aria-label="Dostępne kursy">
+        <div class="catalog-heading">
+          <span>Kurs</span>
+          <span>Zakres</span>
+          <span></span>
+        </div>
+        {
+          courses.length ? (
+            courses.map((course, index) => (
+              <a class="course-row" href={course.href}>
+                <span class="course-number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span class="course-info">
+                  <strong>{course.title}</strong>
+                  <span>{course.description}</span>
+                </span>
+                <span class="lesson-count">
+                  {String(course.lessonCount).padStart(2, "0")} lekcji
+                </span>
+                <span class="course-action" aria-hidden="true">
+                  -&gt;
+                </span>
+              </a>
+            ))
+          ) : (
+            <p class="empty">
+              Nie znaleziono plików Markdown. Ustaw zmienną{" "}
+              <code>TRAININGS_DIR</code> na katalog z kursami.
+            </p>
+          )
+        }
+      </section>
 
-			<footer>
-				<span>TRAINING BUILDER</span>
-				<span>Materiały statyczne · postęp zapisany w tej przeglądarce</span>
-			</footer>
-		</main>
-	</body>
+      <footer>
+        <span>TRAINING BUILDER</span>
+        <span>Materiały statyczne · postęp zapisany w tej przeglądarce</span>
+      </footer>
+    </main>
+  </body>
 </html>
 
 <style>
-	:global(*) {
-		box-sizing: border-box;
-	}
+  :global(*) {
+    box-sizing: border-box;
+  }
 
-	:global(body) {
-		margin: 0;
-		background: #f6f5f0;
-		color: #202822;
-		font-family: 'DM Sans', sans-serif;
-	}
+  :global(body) {
+    margin: 0;
+    background: #f6f5f0;
+    color: #202822;
+    font-family: "DM Sans", sans-serif;
+  }
 
-	.topbar {
-		display: flex;
-		align-items: center;
-		gap: 1.5rem;
-		min-height: 4.25rem;
-		padding: 0 max(2rem, calc((100vw - 1180px) / 2));
-		border-bottom: 1px solid #d9ded8;
-		background: #fffefa;
-	}
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 4.25rem;
+    padding: 0 max(2rem, calc((100vw - 1180px) / 2));
+    border-bottom: 1px solid #d9ded8;
+    background: #fffefa;
+  }
 
-	.wordmark {
-		color: #202822;
-		font-family: 'IBM Plex Mono', monospace;
-		font-size: 1rem;
-		font-weight: 600;
-		text-decoration: none;
-	}
+  .wordmark {
+    color: #202822;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
 
-	.wordmark span {
-		color: #b34c37;
-	}
+  .wordmark span {
+    color: #b34c37;
+  }
 
-	.topbar-label {
-		color: #68716b;
-		font-size: 0.78rem;
-	}
+  .topbar-label {
+    color: #68716b;
+    font-size: 0.78rem;
+  }
 
-	.course-total {
-		margin-left: auto;
-		color: #68716b;
-		font-family: 'IBM Plex Mono', monospace;
-		font-size: 0.68rem;
-	}
+  .course-total {
+    margin-left: auto;
+    color: #68716b;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+  }
 
-	main {
-		width: min(100% - 4rem, 1180px);
-		margin: 0 auto;
-	}
+  main {
+    width: min(100% - 4rem, 1180px);
+    margin: 0 auto;
+  }
 
-	.intro {
-		padding: clamp(4rem, 10vw, 8rem) 0 3.5rem;
-		border-bottom: 1px solid #cdd3cc;
-	}
+  .intro {
+    padding: clamp(4rem, 10vw, 8rem) 0 3.5rem;
+    border-bottom: 1px solid #cdd3cc;
+  }
 
-	.eyebrow {
-		margin: 0 0 1.25rem;
-		color: #a84634;
-		font-family: 'IBM Plex Mono', monospace;
-		font-size: 0.7rem;
-		text-transform: uppercase;
-	}
+  .eyebrow {
+    margin: 0 0 1.25rem;
+    color: #a84634;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+  }
 
-	.eyebrow span {
-		padding: 0 0.4rem;
-		color: #a5ada6;
-	}
+  .eyebrow span {
+    padding: 0 0.4rem;
+    color: #a5ada6;
+  }
 
-	h1 {
-		margin: 0;
-		font-size: clamp(3rem, 8vw, 6rem);
-		font-weight: 600;
-		letter-spacing: 0;
-		line-height: 0.98;
-	}
+  h1 {
+    margin: 0;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 0.98;
+  }
 
-	.intro-copy {
-		max-width: 35rem;
-		margin: 1.5rem 0 0;
-		color: #58635a;
-		font-size: 1.05rem;
-		line-height: 1.6;
-	}
+  .intro-copy {
+    max-width: 35rem;
+    margin: 1.5rem 0 0;
+    color: #58635a;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
 
-	.catalog {
-		padding-top: 2rem;
-	}
+  .catalog {
+    padding-top: 2rem;
+  }
 
-	.catalog-heading {
-		display: grid;
-		grid-template-columns: 3rem minmax(0, 1fr) 8rem 2rem;
-		gap: 1rem;
-		padding: 0 1rem 0.75rem;
-		color: #68716b;
-		font-family: 'IBM Plex Mono', monospace;
-		font-size: 0.65rem;
-		text-transform: uppercase;
-	}
+  .catalog-heading {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) 8rem 2rem;
+    gap: 1rem;
+    padding: 0 1rem 0.75rem;
+    color: #68716b;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+  }
 
-	.catalog-heading span:first-child {
-		grid-column: 2;
-	}
+  .catalog-heading span:first-child {
+    grid-column: 2;
+  }
 
-	.catalog-heading span:nth-child(2) {
-		grid-column: 3;
-	}
+  .catalog-heading span:nth-child(2) {
+    grid-column: 3;
+  }
 
-	.course-row {
-		display: grid;
-		grid-template-columns: 3rem minmax(0, 1fr) 8rem 2rem;
-		align-items: center;
-		gap: 1rem;
-		min-height: 7rem;
-		padding: 1.2rem 1rem;
-		border-top: 1px solid #d9ded8;
-		color: inherit;
-		text-decoration: none;
-		transition: background-color 140ms ease, padding 140ms ease;
-	}
+  .course-row {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) 8rem 2rem;
+    align-items: center;
+    gap: 1rem;
+    min-height: 7rem;
+    padding: 1.2rem 1rem;
+    border-top: 1px solid #d9ded8;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      background-color 140ms ease,
+      padding 140ms ease;
+  }
 
-	.course-row:last-of-type {
-		border-bottom: 1px solid #d9ded8;
-	}
+  .course-row:last-of-type {
+    border-bottom: 1px solid #d9ded8;
+  }
 
-	.course-row:hover {
-		padding-right: 0.65rem;
-		padding-left: 1.35rem;
-		background: #edeee7;
-	}
+  .course-row:hover {
+    padding-right: 0.65rem;
+    padding-left: 1.35rem;
+    background: #edeee7;
+  }
 
-	.course-number,
-	.lesson-count {
-		color: #68716b;
-		font-family: 'IBM Plex Mono', monospace;
-		font-size: 0.72rem;
-	}
+  .course-number,
+  .lesson-count {
+    color: #68716b;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+  }
 
-	.course-info {
-		display: grid;
-		gap: 0.4rem;
-	}
+  .course-info {
+    display: grid;
+    gap: 0.4rem;
+  }
 
-	.course-info strong {
-		font-size: 1.1rem;
-		font-weight: 600;
-	}
+  .course-info strong {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
 
-	.course-info > span {
-		color: #68716b;
-		font-size: 0.82rem;
-		line-height: 1.45;
-	}
+  .course-info > span {
+    color: #68716b;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
 
-	.course-action {
-		color: #b34c37;
-		font-size: 1.25rem;
-		text-align: right;
-	}
+  .course-action {
+    color: #b34c37;
+    font-size: 1.25rem;
+    text-align: right;
+  }
 
-	.empty {
-		padding: 2rem 1rem;
-		border-top: 1px solid #d9ded8;
-		color: #68716b;
-	}
+  .empty {
+    padding: 2rem 1rem;
+    border-top: 1px solid #d9ded8;
+    color: #68716b;
+  }
 
-	code {
-		font-family: 'IBM Plex Mono', monospace;
-		font-size: 0.9em;
-	}
+  code {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.9em;
+  }
 
-	footer {
-		display: flex;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 2rem 0 3rem;
-		color: #68716b;
-		font-family: 'IBM Plex Mono', monospace;
-		font-size: 0.63rem;
-	}
+  footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 2rem 0 3rem;
+    color: #68716b;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.63rem;
+  }
 
-	@media (max-width: 650px) {
-		.topbar {
-			padding: 0 1rem;
-		}
+  @media (max-width: 650px) {
+    .topbar {
+      padding: 0 1rem;
+    }
 
-		main {
-			width: min(100% - 2rem, 1180px);
-		}
+    main {
+      width: min(100% - 2rem, 1180px);
+    }
 
-		.catalog-heading {
-			display: none;
-		}
+    .catalog-heading {
+      display: none;
+    }
 
-		.course-row {
-			grid-template-columns: 2rem minmax(0, 1fr) 2rem;
-			gap: 0.6rem;
-			min-height: 6rem;
-			padding: 1rem 0.3rem;
-		}
+    .course-row {
+      grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+      gap: 0.6rem;
+      min-height: 6rem;
+      padding: 1rem 0.3rem;
+    }
 
-		.course-row:hover {
-			padding-right: 0.3rem;
-			padding-left: 0.6rem;
-		}
+    .course-row:hover {
+      padding-right: 0.3rem;
+      padding-left: 0.6rem;
+    }
 
-		.course-info strong {
-			font-size: 1rem;
-		}
+    .course-info strong {
+      font-size: 1rem;
+    }
 
-		.lesson-count {
-			grid-column: 2;
-			grid-row: 2;
-		}
+    .lesson-count {
+      grid-column: 2;
+      grid-row: 2;
+    }
 
-		.course-action {
-			grid-column: 3;
-			grid-row: 1 / span 2;
-		}
+    .course-action {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+    }
 
-		footer {
-			flex-direction: column;
-		}
-	}
+    footer {
+      flex-direction: column;
+    }
+  }
 </style>

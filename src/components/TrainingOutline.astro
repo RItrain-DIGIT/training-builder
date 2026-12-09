@@ -14,21 +14,27 @@ const { headings } = Astro.props;
 
 <aside class="outline" aria-label="Na tej stronie">
   <span class="eyebrow">Na tej stronie</span>
-  {headings.length ? (
-    <nav>
-      <ol>
-        {headings.map((heading, index) => (
-          <li class:list={{ nested: heading.depth > 2 }}>
-            <a href={`#${heading.slug}`} data-outline-link={heading.slug} aria-current={index === 0 ? 'location' : undefined}>
-              {heading.text}
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  ) : (
-    <p class="empty">Brak śródtytułów</p>
-  )}
+  {
+    headings.length ? (
+      <nav>
+        <ol>
+          {headings.map((heading, index) => (
+            <li class:list={{ nested: heading.depth > 2 }}>
+              <a
+                href={`#${heading.slug}`}
+                data-outline-link={heading.slug}
+                aria-current={index === 0 ? "location" : undefined}
+              >
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    ) : (
+      <p class="empty">Brak śródtytułów</p>
+    )
+  }
 </aside>
 
 <style>
@@ -92,27 +98,29 @@ const { headings } = Astro.props;
     observer?: IntersectionObserver;
 
     connectedCallback() {
-      const links = Array.from(this.querySelectorAll('[data-outline-link]'));
+      const links = Array.from(this.querySelectorAll("[data-outline-link]"));
       const headings = links
-        .map((link) => document.getElementById(link.getAttribute('data-outline-link') ?? ''))
+        .map((link) =>
+          document.getElementById(link.getAttribute("data-outline-link") ?? ""),
+        )
         .filter((heading) => heading instanceof HTMLElement);
 
-      if (!headings.length || !('IntersectionObserver' in window)) return;
+      if (!headings.length || !("IntersectionObserver" in window)) return;
 
       const observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
             for (const link of links) {
-              if (link.getAttribute('data-outline-link') === entry.target.id) {
-                link.setAttribute('aria-current', 'location');
+              if (link.getAttribute("data-outline-link") === entry.target.id) {
+                link.setAttribute("aria-current", "location");
               } else {
-                link.removeAttribute('aria-current');
+                link.removeAttribute("aria-current");
               }
             }
           }
         },
-        { rootMargin: '-15% 0px -70% 0px' },
+        { rootMargin: "-15% 0px -70% 0px" },
       );
 
       headings.forEach((heading) => observer.observe(heading));
@@ -124,7 +132,7 @@ const { headings } = Astro.props;
     }
   }
 
-  if (!customElements.get('training-outline')) {
-    customElements.define('training-outline', TrainingOutline);
+  if (!customElements.get("training-outline")) {
+    customElements.define("training-outline", TrainingOutline);
   }
 </script>

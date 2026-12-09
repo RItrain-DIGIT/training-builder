@@ -1,6 +1,6 @@
 ---
-import CourseProgress from './CourseProgress.astro';
-import type { TrainingLink } from '../lib/trainings';
+import CourseProgress from "./CourseProgress.astro";
+import type { TrainingLink } from "../lib/trainings";
 
 interface Props {
   courseTitle: string;
@@ -19,19 +19,29 @@ const { courseTitle, lessons, activeLessonId } = Astro.props;
   <CourseProgress total={lessons.length} />
   <nav aria-label="Lekcje">
     <ol>
-      {lessons.map((lesson, index) => (
-        <li>
-          <a
-            href={lesson.href}
-            data-progress-lesson={lesson.id}
-            aria-current={lesson.id === activeLessonId ? 'page' : undefined}
-          >
-            <span class="lesson-index">{String(index + 1).padStart(2, '0')}</span>
-            <span class="lesson-title">{lesson.title}</span>
-            <span class="completion-dot" data-progress-indicator={lesson.id} aria-hidden="true"><span></span></span>
-          </a>
-        </li>
-      ))}
+      {
+        lessons.map((lesson, index) => (
+          <li>
+            <a
+              href={lesson.href}
+              data-progress-lesson={lesson.id}
+              aria-current={lesson.id === activeLessonId ? "page" : undefined}
+            >
+              <span class="lesson-index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span class="lesson-title">{lesson.title}</span>
+              <span
+                class="completion-dot"
+                data-progress-indicator={lesson.id}
+                aria-hidden="true"
+              >
+                <span />
+              </span>
+            </a>
+          </li>
+        ))
+      }
     </ol>
   </nav>
 </aside>

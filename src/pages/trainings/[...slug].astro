@@ -1,6 +1,6 @@
 ---
-import { render } from 'astro:content';
-import TrainingReader from '../../components/TrainingReader.astro';
+import { render } from "astro:content";
+import TrainingReader from "../../components/TrainingReader.astro";
 import {
   courseSlug,
   courseTitle,
@@ -11,7 +11,7 @@ import {
   lessonTitle,
   toTrainingLinks,
   type TrainingEntry,
-} from '../../lib/trainings';
+} from "../../lib/trainings";
 
 export async function getStaticPaths() {
   const entries = await getTrainingEntries();
@@ -45,10 +45,20 @@ const pageTitle = `${title} | ${courseName}`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={entry.data.description ?? entry.data.courseDescription ?? title} />
+    <meta
+      name="description"
+      content={entry.data.description ?? entry.data.courseDescription ?? title}
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <title>{pageTitle}</title>
   </head>
   <body>

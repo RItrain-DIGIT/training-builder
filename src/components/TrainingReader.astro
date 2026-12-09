@@ -1,10 +1,10 @@
 ---
-import CourseProgress from './CourseProgress.astro';
-import TrainingBreadcrumbs from './TrainingBreadcrumbs.astro';
-import TrainingCompletion from './TrainingCompletion.astro';
-import TrainingOutline, { type OutlineHeading } from './TrainingOutline.astro';
-import TrainingSidebar from './TrainingSidebar.astro';
-import type { TrainingLink } from '../lib/trainings';
+import CourseProgress from "./CourseProgress.astro";
+import TrainingBreadcrumbs from "./TrainingBreadcrumbs.astro";
+import TrainingCompletion from "./TrainingCompletion.astro";
+import TrainingOutline, { type OutlineHeading } from "./TrainingOutline.astro";
+import TrainingSidebar from "./TrainingSidebar.astro";
+import type { TrainingLink } from "../lib/trainings";
 
 interface Props {
   courseId: string;
@@ -16,7 +16,15 @@ interface Props {
   headings: OutlineHeading[];
 }
 
-const { courseId, courseTitle, courseHref, lessonId, lessonTitle, lessons, headings } = Astro.props;
+const {
+  courseId,
+  courseTitle,
+  courseHref,
+  lessonId,
+  lessonTitle,
+  lessons,
+  headings,
+} = Astro.props;
 const activeIndex = lessons.findIndex((lesson) => lesson.id === lessonId);
 const previousLesson = activeIndex > 0 ? lessons[activeIndex - 1] : undefined;
 const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
@@ -25,9 +33,13 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
 <training-progress data-course-id={courseId}>
   <div class="reader">
     <header class="topbar">
-      <a class="wordmark" href="/" aria-label="Strona główna szkoleń">TB<span>.</span></a>
+      <a class="wordmark" href="/" aria-label="Strona główna szkoleń"
+        >TB<span>.</span></a
+      >
       <TrainingBreadcrumbs {courseTitle} {courseHref} {lessonTitle} />
-      <a class="all-courses" href="/">Wszystkie kursy <span aria-hidden="true">-&gt;</span></a>
+      <a class="all-courses" href="/"
+        >Wszystkie kursy <span aria-hidden="true">-&gt;</span></a
+      >
     </header>
 
     <div class="columns">
@@ -35,7 +47,10 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
 
       <main class="lesson">
         <header class="lesson-heading">
-          <p class="lesson-kicker">{courseTitle} <span>/</span> Lekcja {String(activeIndex + 1).padStart(2, '0')}</p>
+          <p class="lesson-kicker">
+            {courseTitle}
+            <span>/</span> Lekcja {String(activeIndex + 1).padStart(2, "0")}
+          </p>
           <h1>{lessonTitle}</h1>
         </header>
         <article class="lesson-content">
@@ -43,8 +58,30 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
         </article>
         <TrainingCompletion {lessonId} />
         <nav class="lesson-nav" aria-label="Nawigacja lekcji">
-          {previousLesson ? <a href={previousLesson.href}><span>Poprzednia</span><strong>{previousLesson.title}</strong></a> : <span></span>}
-          {nextLesson ? <a class="next" href={nextLesson.href}><span>Następna</span><strong>{nextLesson.title}</strong></a> : <span></span>}
+          {
+            previousLesson ? (
+              <a href={previousLesson.href}>
+                <>
+                  <span>Poprzednia</span>
+                  <strong>{previousLesson.title}</strong>
+                </>
+              </a>
+            ) : (
+              <span />
+            )
+          }
+          {
+            nextLesson ? (
+              <a class="next" href={nextLesson.href}>
+                <>
+                  <span>Następna</span>
+                  <strong>{nextLesson.title}</strong>
+                </>
+              </a>
+            ) : (
+              <span />
+            )
+          }
         </nav>
       </main>
 
@@ -59,7 +96,7 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
     min-height: 100vh;
     background: var(--training-paper, #fffefa);
     color: var(--training-ink, #202822);
-    font-family: var(--training-font, 'DM Sans', sans-serif);
+    font-family: var(--training-font, "DM Sans", sans-serif);
   }
 
   .reader {
@@ -102,7 +139,10 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
 
   .columns {
     display: grid;
-    grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr) minmax(11rem, 14rem);
+    grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr) minmax(
+        11rem,
+        14rem
+      );
     gap: clamp(1.5rem, 3vw, 3.25rem);
     align-items: start;
   }
@@ -294,27 +334,31 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
 </style>
 
 <script>
-  const progressStorageKey = 'training-builder:progress:v1';
+  const progressStorageKey = "training-builder:progress:v1";
 
   class TrainingProgress extends HTMLElement {
     connectedCallback() {
-      this.addEventListener('change', this.handleChange);
-      window.addEventListener('storage', this.handleStorage);
+      this.addEventListener("change", this.handleChange);
+      window.addEventListener("storage", this.handleStorage);
       this.rewriteMarkdownLinks();
       this.renderProgress();
     }
 
     disconnectedCallback() {
-      this.removeEventListener('change', this.handleChange);
-      window.removeEventListener('storage', this.handleStorage);
+      this.removeEventListener("change", this.handleChange);
+      window.removeEventListener("storage", this.handleStorage);
     }
 
     handleChange(event: Event) {
       const checkbox = event.target;
-      if (!(checkbox instanceof HTMLInputElement) || !checkbox.hasAttribute('data-lesson-completion')) return;
+      if (
+        !(checkbox instanceof HTMLInputElement) ||
+        !checkbox.hasAttribute("data-lesson-completion")
+      )
+        return;
 
-      const courseId = this.getAttribute('data-course-id');
-      const lessonId = checkbox.getAttribute('data-lesson-id');
+      const courseId = this.getAttribute("data-course-id");
+      const lessonId = checkbox.getAttribute("data-lesson-id");
       if (!courseId || !lessonId) return;
 
       const progress = this.readProgress();
@@ -333,64 +377,99 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
     }
 
     rewriteMarkdownLinks() {
-      const currentPath = window.location.pathname.replace(/\/$/, '');
+      const currentPath = window.location.pathname.replace(/\/$/, "");
       const sourceUrl = new URL(`${currentPath}.md`, window.location.origin);
 
-      for (const link of Array.from(this.querySelectorAll('a[href]')) as HTMLAnchorElement[]) {
-        const href = link.getAttribute('href');
+      for (const link of Array.from(
+        this.querySelectorAll("a[href]"),
+      ) as HTMLAnchorElement[]) {
+        const href = link.getAttribute("href");
         if (!href) continue;
 
         const target = new URL(href, sourceUrl);
-        if (target.origin !== window.location.origin || !target.pathname.endsWith('.md')) continue;
+        if (
+          target.origin !== window.location.origin ||
+          !target.pathname.endsWith(".md")
+        )
+          continue;
 
         target.pathname = `${target.pathname.slice(0, -3)}/`;
-        link.setAttribute('href', `${target.pathname}${target.search}${target.hash}`);
+        link.setAttribute(
+          "href",
+          `${target.pathname}${target.search}${target.hash}`,
+        );
       }
     }
 
     readProgress() {
       try {
-        const value = JSON.parse(localStorage.getItem(progressStorageKey) ?? '{}');
-        return value && typeof value === 'object' ? value : {};
+        const value = JSON.parse(
+          localStorage.getItem(progressStorageKey) ?? "{}",
+        );
+        return value && typeof value === "object" ? value : {};
       } catch {
         return {};
       }
     }
 
     renderProgress() {
-      const courseId = this.getAttribute('data-course-id');
+      const courseId = this.getAttribute("data-course-id");
       if (!courseId) return;
 
-      const courseProgress = (this.readProgress()[courseId] ?? {}) as Record<string, boolean>;
-      const links = Array.from(this.querySelectorAll('[data-progress-lesson]')) as HTMLAnchorElement[];
-      const lessonIds = [...new Set(links.map((link) => link.getAttribute('data-progress-lesson')).filter((id): id is string => id !== null))];
-      const completedCount = lessonIds.filter((id) => courseProgress[id]).length;
-      const checkbox = this.querySelector('[data-lesson-completion]');
+      const courseProgress = (this.readProgress()[courseId] ?? {}) as Record<
+        string,
+        boolean
+      >;
+      const links = Array.from(
+        this.querySelectorAll("[data-progress-lesson]"),
+      ) as HTMLAnchorElement[];
+      const lessonIds = [
+        ...new Set(
+          links
+            .map((link) => link.getAttribute("data-progress-lesson"))
+            .filter((id): id is string => id !== null),
+        ),
+      ];
+      const completedCount = lessonIds.filter(
+        (id) => courseProgress[id],
+      ).length;
+      const checkbox = this.querySelector("[data-lesson-completion]");
 
       if (checkbox instanceof HTMLInputElement) {
-        const lessonId = checkbox.getAttribute('data-lesson-id');
+        const lessonId = checkbox.getAttribute("data-lesson-id");
         checkbox.checked = lessonId ? Boolean(courseProgress[lessonId]) : false;
       }
 
-      const indicators = Array.from(this.querySelectorAll('[data-progress-indicator]')) as HTMLElement[];
+      const indicators = Array.from(
+        this.querySelectorAll("[data-progress-indicator]"),
+      ) as HTMLElement[];
       for (const link of links) {
-        const lessonId = link.getAttribute('data-progress-lesson');
-        const indicator = indicators
-          .find((item) => item.getAttribute('data-progress-indicator') === lessonId);
-        if (lessonId) indicator?.classList.toggle('is-complete', Boolean(courseProgress[lessonId]));
+        const lessonId = link.getAttribute("data-progress-lesson");
+        const indicator = indicators.find(
+          (item) => item.getAttribute("data-progress-indicator") === lessonId,
+        );
+        if (lessonId)
+          indicator?.classList.toggle(
+            "is-complete",
+            Boolean(courseProgress[lessonId]),
+          );
       }
 
-      for (const count of Array.from(this.querySelectorAll('[data-progress-count]')) as HTMLElement[]) {
+      for (const count of Array.from(
+        this.querySelectorAll("[data-progress-count]"),
+      ) as HTMLElement[]) {
         count.textContent = String(completedCount);
       }
 
-      for (const meter of Array.from(this.querySelectorAll('[data-progress-meter]')) as HTMLElement[]) {
+      for (const meter of Array.from(
+        this.querySelectorAll("[data-progress-meter]"),
+      ) as HTMLElement[]) {
         if (meter instanceof HTMLProgressElement) meter.value = completedCount;
       }
     }
   }
 
-  if (!customElements.get('training-progress')) {
-    customElements.define('training-progress', TrainingProgress);
+  if (!customElements.get("training-progress")) {
+    customElements.define("training-progress", TrainingProgress);
   }
 </script>

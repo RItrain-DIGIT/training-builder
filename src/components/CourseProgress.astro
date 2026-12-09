@@ -9,9 +9,15 @@ const { total } = Astro.props;
 <div class="course-progress" aria-label="Postęp kursu">
   <div class="progress-copy">
     <span>Postęp kursu</span>
-    <span class="progress-count"><span data-progress-count>0</span> / {total}</span>
+    <span class="progress-count"
+      ><span data-progress-count>0</span> / {total}</span
+    >
   </div>
-  <progress data-progress-meter max={total} value="0" aria-label="Ukończone lekcje"></progress>
+  <progress
+    data-progress-meter
+    max={total}
+    value="0"
+    aria-label="Ukończone lekcje"></progress>
 </div>
 
 <style>
