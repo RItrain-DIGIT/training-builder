@@ -1,0 +1,57 @@
+---
+interface Props {
+  courseTitle: string;
+  courseHref: string;
+  lessonTitle: string;
+}
+
+const { courseTitle, courseHref, lessonTitle } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Okruszki nawigacyjne">
+  <ol>
+    <li><a href="/">Szkolenia</a></li>
+    <li><a href={courseHref}>{courseTitle}</a></li>
+    <li aria-current="page">{lessonTitle}</li>
+  </ol>
+</nav>
+
+<style>
+  .breadcrumbs {
+    min-height: 3.75rem;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--training-border, #d9ded8);
+    color: var(--training-muted, #68716b);
+    font-size: 0.8rem;
+  }
+
+  ol {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li::before {
+    content: "/";
+    margin-right: 0.7rem;
+    color: var(--training-border-strong, #a5ada6);
+  }
+
+  li[aria-current="page"] {
+    color: var(--training-ink, #202822);
+    font-weight: 650;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--training-accent, #b34c37);
+  }
+</style>

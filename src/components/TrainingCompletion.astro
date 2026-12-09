@@ -1,0 +1,75 @@
+---
+interface Props {
+  lessonId: string;
+}
+
+const { lessonId } = Astro.props;
+---
+
+<label class="completion-control">
+  <input type="checkbox" data-lesson-completion data-lesson-id={lessonId} />
+  <span class="checkmark" aria-hidden="true"><span></span></span>
+  <span>Oznacz tę część kursu jako ukończoną</span>
+</label>
+
+<style>
+  .completion-control {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 2.5rem 0 1.5rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--training-border, #d9ded8);
+    color: var(--training-ink, #202822);
+    cursor: pointer;
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .checkmark {
+    display: grid;
+    flex: 0 0 1.15rem;
+    place-items: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 1px solid var(--training-border-strong, #a5ada6);
+    background: var(--training-paper, #fffefa);
+  }
+
+  .checkmark span {
+    width: 0.36rem;
+    height: 0.58rem;
+    border-right: 2px solid white;
+    border-bottom: 2px solid white;
+    opacity: 0;
+    transform: translateY(-1px) rotate(45deg);
+  }
+
+  input:checked + .checkmark {
+    border-color: var(--training-complete, #47745b);
+    background: var(--training-complete, #47745b);
+  }
+
+  input:checked + .checkmark span {
+    opacity: 1;
+  }
+
+  input:focus-visible + .checkmark {
+    outline: 3px solid var(--training-focus, #d39553);
+    outline-offset: 3px;
+  }
+
+  .completion-control:has(input:checked) {
+    border-color: var(--training-complete, #47745b);
+    color: var(--training-complete, #47745b);
+  }
+</style>

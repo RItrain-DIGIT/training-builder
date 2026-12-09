@@ -1,0 +1,83 @@
+---
+import { render } from 'astro:content';
+import TrainingReader from '../../components/TrainingReader.astro';
+import {
+  courseSlug,
+  courseTitle,
+  getCourseLessons,
+  getTrainingEntries,
+  lessonHref,
+  lessonSlug,
+  lessonTitle,
+  toTrainingLinks,
+  type TrainingEntry,
+} from '../../lib/trainings';
+
+export async function getStaticPaths() {
+  const entries = await getTrainingEntries();
+  return entries.map((entry) => {
+    const course = courseSlug(entry);
+    const lesson = lessonSlug(entry);
+    return {
+      params: { slug: `${course}/${lesson}` },
+      props: { entry },
+    };
+  });
+}
+
+const { entry } = Astro.props as { entry: TrainingEntry };
+const allEntries = await getTrainingEntries();
+const currentCourse = courseSlug(entry);
+const lessons = getCourseLessons(allEntries, currentCourse);
+const firstLesson = lessons[0] ?? entry;
+const title = lessonTitle(entry);
+const courseName = courseTitle(entry);
+const { Content, headings } = await render(entry);
+const outlineHeadings = headings
+  .filter((heading) => heading.depth > 1 && heading.depth < 4)
+  .map(({ depth, slug, text }) => ({ depth, slug, text }));
+const links = toTrainingLinks(lessons);
+const pageTitle = `${title} | ${courseName}`;
+---
+
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={entry.data.description ?? entry.data.courseDescription ?? title} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <TrainingReader
+      courseId={currentCourse}
+      courseTitle={courseName}
+      courseHref={lessonHref(firstLesson)}
+      lessonId={entry.id}
+      lessonTitle={title}
+      lessons={links}
+      headings={outlineHeadings}
+    >
+      <Content />
+    </TrainingReader>
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: #fffefa;
+  }
+
+  body {
+    margin: 0;
+  }
+</style>

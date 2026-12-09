@@ -1,0 +1,130 @@
+---
+export interface OutlineHeading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: OutlineHeading[];
+}
+
+const { headings } = Astro.props;
+---
+
+<aside class="outline" aria-label="Na tej stronie">
+  <span class="eyebrow">Na tej stronie</span>
+  {headings.length ? (
+    <nav>
+      <ol>
+        {headings.map((heading, index) => (
+          <li class:list={{ nested: heading.depth > 2 }}>
+            <a href={`#${heading.slug}`} data-outline-link={heading.slug} aria-current={index === 0 ? 'location' : undefined}>
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  ) : (
+    <p class="empty">Brak śródtytułów</p>
+  )}
+</aside>
+
+<style>
+  .outline {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    padding: 1.8rem 0 1.5rem 1.1rem;
+    color: var(--training-muted, #68716b);
+  }
+
+  .eyebrow {
+    color: var(--training-ink, #202822);
+    font-family: var(--training-mono, monospace);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+  }
+
+  ol {
+    display: grid;
+    gap: 0.85rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li.nested {
+    padding-left: 0.75rem;
+  }
+
+  a {
+    display: block;
+    border-left: 1px solid var(--training-border, #d9ded8);
+    padding-left: 0.75rem;
+    color: inherit;
+    font-size: 0.73rem;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+
+  a:hover,
+  a[aria-current="location"] {
+    border-left: 2px solid var(--training-accent, #b34c37);
+    color: var(--training-ink, #202822);
+  }
+
+  .empty {
+    margin: 1rem 0 0;
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 1050px) {
+    .outline {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  class TrainingOutline extends HTMLElement {
+    observer?: IntersectionObserver;
+
+    connectedCallback() {
+      const links = Array.from(this.querySelectorAll('[data-outline-link]'));
+      const headings = links
+        .map((link) => document.getElementById(link.getAttribute('data-outline-link') ?? ''))
+        .filter((heading) => heading instanceof HTMLElement);
+
+      if (!headings.length || !('IntersectionObserver' in window)) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            for (const link of links) {
+              if (link.getAttribute('data-outline-link') === entry.target.id) {
+                link.setAttribute('aria-current', 'location');
+              } else {
+                link.removeAttribute('aria-current');
+              }
+            }
+          }
+        },
+        { rootMargin: '-15% 0px -70% 0px' },
+      );
+
+      headings.forEach((heading) => observer.observe(heading));
+      this.observer = observer;
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+    }
+  }
+
+  if (!customElements.get('training-outline')) {
+    customElements.define('training-outline', TrainingOutline);
+  }
+</script>
