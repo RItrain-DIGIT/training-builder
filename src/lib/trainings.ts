@@ -1,5 +1,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 
+// TODO: VFS-14122 Refactor to envelope class with initialized course, lesson slugs, etc.,
+// instead of resolving them by external functions lik resolveCourseSlug.
 export type TrainingEntry = CollectionEntry<"trainings">;
 
 export interface TrainingLink {
@@ -14,21 +16,24 @@ export interface OutlineHeading {
   text: string;
 }
 
-export function courseSlug(entry: TrainingEntry): string {
+export function resolveCourseSlug(entry: TrainingEntry): string {
+  // TODO: VFS-14122 test it out when there is no course directory structure; maybe it
+  // rather should fail if tere is no dir
   return entry.id.includes("/") ? entry.id.split("/")[0] : "course";
 }
 
-export function lessonSlug(entry: TrainingEntry): string {
+export function resolveLessonSlug(entry: TrainingEntry): string {
   return entry.id.includes("/")
     ? entry.id.slice(entry.id.indexOf("/") + 1)
     : entry.id;
 }
 
-export function lessonHref(entry: TrainingEntry): string {
-  return `/trainings/${courseSlug(entry)}/${lessonSlug(entry)}/`;
+export function resolveLessonHref(entry: TrainingEntry): string {
+  // TODO: VFS-14122 simplify: it should just get entry.id (or Lesson#slug)
+  return `/trainings/${resolveCourseSlug(entry)}/${resolveLessonSlug(entry)}/`;
 }
 
-export function displayTitle(value: string): string {
+export function resolveDisplayTitle(value: string): string {
   return value
     .split("/")
     .at(-1)!
@@ -36,8 +41,8 @@ export function displayTitle(value: string): string {
     .replace(/\b\w/g, (letter) => letter.toLocaleUpperCase());
 }
 
-export function lessonTitle(entry: TrainingEntry): string {
-  return entry.data.title ?? displayTitle(lessonSlug(entry));
+export function resolveLessonTitle(entry: TrainingEntry): string {
+  return entry.data.title ?? resolveDisplayTitle(resolveLessonSlug(entry));
 }
 
 export async function getTrainingEntries(): Promise<TrainingEntry[]> {
@@ -47,26 +52,30 @@ export async function getTrainingEntries(): Promise<TrainingEntry[]> {
       (left.data.order ?? Number.MAX_SAFE_INTEGER) -
       (right.data.order ?? Number.MAX_SAFE_INTEGER);
     return (
-      orderDifference || lessonTitle(left).localeCompare(lessonTitle(right))
+      orderDifference ||
+      resolveLessonTitle(left).localeCompare(resolveLessonTitle(right))
     );
   });
 }
 
+/** Filters training entries that matches course with given slug. */
 export function getCourseLessons(
   entries: TrainingEntry[],
   slug: string,
 ): TrainingEntry[] {
-  return entries.filter((entry) => courseSlug(entry) === slug);
+  return entries.filter((entry) => resolveCourseSlug(entry) === slug);
 }
 
-export function courseTitle(entry: TrainingEntry): string {
-  return entry.data.courseTitle ?? displayTitle(courseSlug(entry));
+export function resolveCourseTitle(entry: TrainingEntry): string {
+  return (
+    entry.data.courseTitle ?? resolveDisplayTitle(resolveCourseSlug(entry))
+  );
 }
 
-export function toTrainingLinks(entries: TrainingEntry[]): TrainingLink[] {
+export function createTrainingLinks(entries: TrainingEntry[]): TrainingLink[] {
   return entries.map((entry) => ({
     id: entry.id,
-    title: lessonTitle(entry),
-    href: lessonHref(entry),
+    title: resolveLessonTitle(entry),
+    href: resolveLessonHref(entry),
   }));
 }

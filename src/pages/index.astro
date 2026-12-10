@@ -1,25 +1,25 @@
 ---
 import {
   getTrainingEntries,
-  courseSlug,
-  courseTitle,
+  resolveCourseSlug,
+  resolveCourseTitle,
   getCourseLessons,
-  lessonHref,
+  resolveLessonHref,
 } from "../lib/trainings.ts";
 
 const entries = await getTrainingEntries();
-const courseSlugs = [...new Set(entries.map(courseSlug))];
+const courseSlugs = [...new Set(entries.map(resolveCourseSlug))];
 const courses = courseSlugs.map((slug) => {
   const lessons = getCourseLessons(entries, slug);
   const firstLesson = lessons[0];
   return {
-    title: courseTitle(firstLesson),
+    title: resolveCourseTitle(firstLesson),
     description:
       firstLesson.data.courseDescription ??
       firstLesson.data.description ??
       "A course built from Markdown materials.",
     lessonCount: lessons.length,
-    href: lessonHref(firstLesson),
+    href: resolveLessonHref(firstLesson),
   };
 });
 ---
@@ -54,9 +54,7 @@ const courses = courseSlugs.map((slug) => {
       <section class="intro" aria-labelledby="page-title">
         <p class="eyebrow">Learning <span> / </span> Materials</p>
         <h1 id="page-title">Training courses</h1>
-        <p class="intro-copy">
-          Choose a course and learn at your own pace.
-        </p>
+        <p class="intro-copy">Choose a course and learn at your own pace.</p>
       </section>
 
       <section class="catalog" aria-label="Available courses">
