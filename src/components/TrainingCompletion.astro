@@ -6,6 +6,8 @@ interface Props {
 const { lessonId } = Astro.props;
 ---
 
+<!-- TODO: VFS-14122 change name, maybe LessonCompletionToggle -->
+
 <label class="completion-control">
   <input type="checkbox" data-lesson-completion data-lesson-id={lessonId} />
   <span>Mark this lesson as complete</span>

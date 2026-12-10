@@ -7,8 +7,12 @@ import {
   resolveLessonHref,
 } from "../lib/trainings.ts";
 
+// TODO: VFS-14122 Courses catalog should be reusable in training-builder and homepage;
+// remove code redundancy
+
 const entries = await getTrainingEntries();
 const courseSlugs = [...new Set(entries.map(resolveCourseSlug))];
+// TODO: VFS-14122 Add Course type/class also for homepage
 const courses = courseSlugs.map((slug) => {
   const lessons = getCourseLessons(entries, slug);
   const firstLesson = lessons[0];
@@ -24,6 +28,7 @@ const courses = courseSlugs.map((slug) => {
 });
 ---
 
+<!-- TODO: VFS-14122 remove redundnancy with ...slug.astro (common layout) -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -81,8 +86,7 @@ const courses = courseSlugs.map((slug) => {
       </section>
 
       <footer>
-        <span>TRAINING BUILDER</span>
-        <span>Static content · progress saved in this browser</span>
+        <span>Training Builder PoC</span>
       </footer>
     </main>
   </body>

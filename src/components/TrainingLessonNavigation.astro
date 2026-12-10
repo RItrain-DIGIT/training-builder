@@ -1,0 +1,53 @@
+---
+import type { TrainingLink } from "../lib/trainings";
+
+interface Props {
+  previousLesson?: TrainingLink;
+  nextLesson?: TrainingLink;
+}
+
+const { previousLesson, nextLesson } = Astro.props;
+---
+
+<nav class="lesson-nav" aria-label="Lesson navigation">
+  {
+    previousLesson ? (
+      <a href={previousLesson.href}>
+        <span>Previous</span>
+        <strong>{previousLesson.title}</strong>
+      </a>
+    ) : (
+      <span />
+    )
+  }
+  {
+    nextLesson ? (
+      <a class="next" href={nextLesson.href}>
+        <span>Next</span>
+        <strong>{nextLesson.title}</strong>
+      </a>
+    ) : (
+      <span />
+    )
+  }
+</nav>
+
+<style>
+  .lesson-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.4rem;
+  }
+
+  .lesson-nav a {
+    display: grid;
+    gap: 0.3rem;
+    max-width: 48%;
+  }
+
+  .lesson-nav a.next {
+    margin-left: auto;
+    text-align: right;
+  }
+</style>

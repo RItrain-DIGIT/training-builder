@@ -1,9 +1,12 @@
 ---
 import TrainingBreadcrumbs from "./TrainingBreadcrumbs.astro";
 import TrainingCompletion from "./TrainingCompletion.astro";
+import TrainingLessonNavigation from "./TrainingLessonNavigation.astro";
 import TrainingOutline from "./TrainingOutline.astro";
 import TrainingSidebar from "./TrainingSidebar.astro";
 import type { OutlineHeading, TrainingLink } from "../lib/trainings";
+
+// TODO: VFS-14122 change name of this component, maybe LessonPage? TrainingPage?
 
 interface Props {
   courseId: string;
@@ -13,7 +16,7 @@ interface Props {
   lessonTitle: string;
   lessons: TrainingLink[];
   headings: OutlineHeading[];
-  coursesHref?: string;
+  coursesCatalogHref?: string;
 }
 
 const {
@@ -24,7 +27,7 @@ const {
   lessonTitle,
   lessons,
   headings,
-  coursesHref = "/",
+  coursesCatalogHref = "/",
 } = Astro.props;
 const activeIndex = lessons.findIndex((lesson) => lesson.id === lessonId);
 const previousLesson = activeIndex > 0 ? lessons[activeIndex - 1] : undefined;
@@ -35,14 +38,15 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
   <div class="reader">
     <header class="topbar">
       <TrainingBreadcrumbs
-        courseTitle={courseTitle}
-        courseHref={courseHref}
-        lessonTitle={lessonTitle}
-        coursesHref={coursesHref}
+        {courseTitle}
+        {courseHref}
+        {lessonTitle}
+        {coursesCatalogHref}
       />
     </header>
 
     <div class="columns">
+      <!-- TODO: VFS-14122 change name of this component, maybe CourseSidebar? -->
       <TrainingSidebar {courseTitle} {lessons} activeLessonId={lessonId} />
 
       <main class="lesson">
@@ -57,32 +61,7 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
           <slot />
         </article>
         <TrainingCompletion {lessonId} />
-        <nav class="lesson-nav" aria-label="Lesson navigation">
-          {
-            previousLesson ? (
-              <a href={previousLesson.href}>
-                <>
-                  <span>Previous</span>
-                  <strong>{previousLesson.title}</strong>
-                </>
-              </a>
-            ) : (
-              <span />
-            )
-          }
-          {
-            nextLesson ? (
-              <a class="next" href={nextLesson.href}>
-                <>
-                  <span>Next</span>
-                  <strong>{nextLesson.title}</strong>
-                </>
-              </a>
-            ) : (
-              <span />
-            )
-          }
-        </nav>
+        <TrainingLessonNavigation {previousLesson} {nextLesson} />
       </main>
 
       <TrainingOutline {headings} />
@@ -180,24 +159,6 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
 
   .lesson-content :global(li + li) {
     margin-top: 0.35rem;
-  }
-
-  .lesson-nav {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-top: 1.4rem;
-  }
-
-  .lesson-nav a {
-    display: grid;
-    gap: 0.3rem;
-    max-width: 48%;
-  }
-
-  .lesson-nav a.next {
-    margin-left: auto;
-    text-align: right;
   }
 
   @media (max-width: 1050px) {

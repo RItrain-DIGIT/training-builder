@@ -3,15 +3,15 @@ interface Props {
   courseTitle: string;
   courseHref: string;
   lessonTitle: string;
-  coursesHref?: string;
+  coursesCatalogHref?: string;
 }
 
-const { courseTitle, courseHref, lessonTitle, coursesHref = "/" } = Astro.props;
+const { courseTitle, courseHref, lessonTitle, coursesCatalogHref = "/" } = Astro.props;
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb navigation">
   <ol>
-    <li><a href={coursesHref}>Courses</a></li>
+    <li><a href={coursesCatalogHref}>Courses</a></li>
     <li><a href={courseHref}>{courseTitle}</a></li>
     <li aria-current="page">{lessonTitle}</li>
   </ol>
