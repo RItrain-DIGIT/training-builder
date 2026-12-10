@@ -1,5 +1,8 @@
 ---
+import { getTrainingStylesheetPath } from "../lib/training-styles";
+
 const { description, title } = Astro.props;
+const hasTrainingStylesheet = getTrainingStylesheetPath() !== undefined;
 ---
 
 <html lang="en">
@@ -8,9 +11,22 @@ const { description, title } = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     {description && <meta name="description" content={description} />}
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+    />
+    {hasTrainingStylesheet && (
+      <link rel="stylesheet" href="/training-styles.css" />
+    )}
     <title>{title}</title>
   </head>
   <body>
     <slot />
   </body>
 </html>
+
+<style is:global>
+  body {
+    font-family: var(--training-font, "Inter", sans-serif);
+  }
+</style>

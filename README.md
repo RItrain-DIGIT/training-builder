@@ -16,10 +16,17 @@ The development server can be started with:
 TRAININGS_DIR=../onedata-materials npx astro dev --background
 ```
 
+Inter is loaded from Google Fonts by default. An optional `style.css` file in the
+root of `TRAININGS_DIR` is loaded after the Inter stylesheet, so it can override
+the default styles. Override the font with `--training-font`, for example
+`:root { --training-font: "My Font", sans-serif; }`. Inter's WOFF2 files are not
+preloaded and are requested only when the active styles use Inter.
+
 A course folder is the URL slug. Each Markdown file inside it becomes a lesson, and nested folders are supported:
 
 ```text
 materials/
+  style.css
   astro-basics/
     01-introduction.md
     02-pages.md
