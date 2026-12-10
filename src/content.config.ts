@@ -1,8 +1,8 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
-import { basename, resolve } from "node:path";
-import { existsSync, lstatSync, realpathSync } from "node:fs";
+import { basename, relative, resolve, sep } from "node:path";
+import { existsSync, lstatSync, readdirSync, realpathSync } from "node:fs";
 
 /** Relative or absolute trainings directory path from env. */
 const trainingsDirArg = process.env.TRAININGS_DIR;
@@ -34,6 +34,36 @@ if (isProjectSymlink) {
     "NOTE: The TRAININGS_DIR contains reference to training-builder directory. Its content will be ignored.",
   );
 }
+
+function validateMarkdownFiles(directory: string): void {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const filePath = resolve(directory, entry.name);
+
+    if (entry.isDirectory()) {
+      validateMarkdownFiles(filePath);
+      continue;
+    }
+
+    if (!entry.isFile() || !entry.name.endsWith(".md")) {
+      continue;
+    }
+
+    const relativePath = relative(trainingDirectory, filePath);
+    if (entry.name === "index.md") {
+      throw new Error(
+        `Unsupported training file "${relativePath}": index.md files are not allowed.`,
+      );
+    }
+
+    if (!relativePath.includes(sep)) {
+      throw new Error(
+        `Invalid training file "${relativePath}": Markdown files must be inside a course directory.`,
+      );
+    }
+  }
+}
+
+validateMarkdownFiles(trainingDirectory);
 
 const trainings = defineCollection({
   loader: glob({

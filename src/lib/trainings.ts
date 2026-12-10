@@ -17,15 +17,11 @@ export interface OutlineHeading {
 }
 
 export function resolveCourseSlug(entry: TrainingEntry): string {
-  // TODO: VFS-14122 test it out when there is no course directory structure; maybe it
-  // rather should fail if tere is no dir
-  return entry.id.includes("/") ? entry.id.split("/")[0] : "course";
+  return entry.id.split("/")[0];
 }
 
 export function resolveLessonSlug(entry: TrainingEntry): string {
-  return entry.id.includes("/")
-    ? entry.id.slice(entry.id.indexOf("/") + 1)
-    : entry.id;
+  return entry.id.slice(entry.id.indexOf("/") + 1);
 }
 
 export function resolveLessonHref(entry: TrainingEntry): string {
