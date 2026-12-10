@@ -29,21 +29,10 @@ const courses = courseSlugs.map((slug) => {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin="anonymous"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
     <title>Training courses</title>
   </head>
   <body>
     <header class="topbar">
-      <a class="wordmark" href="/">TB<span>.</span></a>
       <span class="topbar-label">Training library</span>
       <span class="course-total"
         >COURSES / {String(courses.length).padStart(2, "0")}</span
@@ -106,9 +95,6 @@ const courses = courseSlugs.map((slug) => {
 
   :global(body) {
     margin: 0;
-    background: #f6f5f0;
-    color: #202822;
-    font-family: "DM Sans", sans-serif;
   }
 
   .topbar {
@@ -117,32 +103,6 @@ const courses = courseSlugs.map((slug) => {
     gap: 1.5rem;
     min-height: 4.25rem;
     padding: 0 max(2rem, calc((100vw - 1180px) / 2));
-    border-bottom: 1px solid #d9ded8;
-    background: #fffefa;
-  }
-
-  .wordmark {
-    color: #202822;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 1rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .wordmark span {
-    color: #b34c37;
-  }
-
-  .topbar-label {
-    color: #68716b;
-    font-size: 0.78rem;
-  }
-
-  .course-total {
-    margin-left: auto;
-    color: #68716b;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.68rem;
   }
 
   main {
@@ -152,36 +112,15 @@ const courses = courseSlugs.map((slug) => {
 
   .intro {
     padding: clamp(4rem, 10vw, 8rem) 0 3.5rem;
-    border-bottom: 1px solid #cdd3cc;
-  }
-
-  .eyebrow {
-    margin: 0 0 1.25rem;
-    color: #a84634;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-  }
-
-  .eyebrow span {
-    padding: 0 0.4rem;
-    color: #a5ada6;
   }
 
   h1 {
     margin: 0;
-    font-size: clamp(3rem, 8vw, 6rem);
-    font-weight: 600;
-    letter-spacing: 0;
-    line-height: 0.98;
   }
 
   .intro-copy {
     max-width: 35rem;
     margin: 1.5rem 0 0;
-    color: #58635a;
-    font-size: 1.05rem;
-    line-height: 1.6;
   }
 
   .catalog {
@@ -193,10 +132,6 @@ const courses = courseSlugs.map((slug) => {
     grid-template-columns: 3rem minmax(0, 1fr) 8rem 2rem;
     gap: 1rem;
     padding: 0 1rem 0.75rem;
-    color: #68716b;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.65rem;
-    text-transform: uppercase;
   }
 
   .catalog-heading span:first-child {
@@ -214,29 +149,6 @@ const courses = courseSlugs.map((slug) => {
     gap: 1rem;
     min-height: 7rem;
     padding: 1.2rem 1rem;
-    border-top: 1px solid #d9ded8;
-    color: inherit;
-    text-decoration: none;
-    transition:
-      background-color 140ms ease,
-      padding 140ms ease;
-  }
-
-  .course-row:last-of-type {
-    border-bottom: 1px solid #d9ded8;
-  }
-
-  .course-row:hover {
-    padding-right: 0.65rem;
-    padding-left: 1.35rem;
-    background: #edeee7;
-  }
-
-  .course-number,
-  .lesson-count {
-    color: #68716b;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.72rem;
   }
 
   .course-info {
@@ -244,32 +156,8 @@ const courses = courseSlugs.map((slug) => {
     gap: 0.4rem;
   }
 
-  .course-info strong {
-    font-size: 1.1rem;
-    font-weight: 600;
-  }
-
-  .course-info > span {
-    color: #68716b;
-    font-size: 0.82rem;
-    line-height: 1.45;
-  }
-
-  .course-action {
-    color: #b34c37;
-    font-size: 1.25rem;
-    text-align: right;
-  }
-
   .empty {
     padding: 2rem 1rem;
-    border-top: 1px solid #d9ded8;
-    color: #68716b;
-  }
-
-  code {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.9em;
   }
 
   footer {
@@ -277,9 +165,6 @@ const courses = courseSlugs.map((slug) => {
     justify-content: space-between;
     gap: 1rem;
     padding: 2rem 0 3rem;
-    color: #68716b;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.63rem;
   }
 
   @media (max-width: 650px) {
@@ -300,15 +185,6 @@ const courses = courseSlugs.map((slug) => {
       gap: 0.6rem;
       min-height: 6rem;
       padding: 1rem 0.3rem;
-    }
-
-    .course-row:hover {
-      padding-right: 0.3rem;
-      padding-left: 0.6rem;
-    }
-
-    .course-info strong {
-      font-size: 1rem;
     }
 
     .lesson-count {

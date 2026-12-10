@@ -50,25 +50,14 @@ const { courseTitle, lessons, activeLessonId } = Astro.props;
   .sidebar {
     min-width: 0;
     padding: 1.8rem 1.1rem 2rem 0;
-    border-right: 1px solid var(--training-border, #d9ded8);
   }
 
   .sidebar-heading {
     padding-bottom: 1.1rem;
-    border-bottom: 1px solid var(--training-border, #d9ded8);
-  }
-
-  .eyebrow {
-    color: var(--training-accent, #b34c37);
-    font-family: var(--training-mono, monospace);
-    font-size: 0.65rem;
-    text-transform: uppercase;
   }
 
   h2 {
     margin: 0.5rem 0 0;
-    font-size: 1rem;
-    line-height: 1.35;
   }
 
   ol {
@@ -86,64 +75,31 @@ const { courseTitle, lessons, activeLessonId } = Astro.props;
     gap: 0.5rem;
     min-height: 2.8rem;
     padding: 0.65rem 0.55rem;
-    border-left: 2px solid transparent;
-    color: var(--training-muted, #68716b);
-    font-size: 0.78rem;
-    line-height: 1.45;
-    text-decoration: none;
-  }
-
-  a:hover {
-    color: var(--training-ink, #202822);
-    background: var(--training-hover, #edf0ea);
-  }
-
-  a[aria-current="page"] {
-    border-left-color: var(--training-accent, #b34c37);
-    background: var(--training-selected, #f1eee8);
-    color: var(--training-ink, #202822);
-    font-weight: 650;
   }
 
   .lesson-index {
     padding-top: 0.08rem;
-    color: var(--training-muted, #68716b);
-    font-family: var(--training-mono, monospace);
-    font-size: 0.67rem;
   }
 
   .completion-dot {
     display: grid;
     place-items: center;
+    box-sizing: border-box;
     width: 0.8rem;
     height: 0.8rem;
     margin-top: 0.12rem;
-    border: 1px solid var(--training-border-strong, #a5ada6);
+    border: 1px solid;
     border-radius: 50%;
-  }
-
-  .completion-dot span {
-    width: 0.34rem;
-    height: 0.34rem;
-    border-radius: 50%;
-    background: transparent;
   }
 
   .completion-dot.is-complete {
-    border-color: var(--training-complete, #47745b);
-    background: var(--training-complete, #47745b);
-  }
-
-  .completion-dot.is-complete span {
-    background: #fff;
+    border-width: 3px;
   }
 
   @media (max-width: 760px) {
     .sidebar {
       width: 100%;
       padding: 1rem 0;
-      border-right: 0;
-      border-bottom: 1px solid var(--training-border, #d9ded8);
     }
 
     .sidebar-heading {

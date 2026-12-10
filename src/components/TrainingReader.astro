@@ -32,13 +32,7 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
 <training-progress data-course-id={courseId}>
   <div class="reader">
     <header class="topbar">
-      <a class="wordmark" href="/" aria-label="Training home"
-        >TB<span>.</span></a
-      >
       <TrainingBreadcrumbs {courseTitle} {courseHref} {lessonTitle} />
-      <a class="all-courses" href="/"
-        >All courses <span aria-hidden="true">-&gt;</span></a
-      >
     </header>
 
     <div class="columns">
@@ -93,9 +87,6 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
   training-progress {
     display: block;
     min-height: 100vh;
-    background: var(--training-paper, #fffefa);
-    color: var(--training-ink, #202822);
-    font-family: var(--training-font, "DM Sans", sans-serif);
   }
 
   .reader {
@@ -104,36 +95,8 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
   }
 
   .topbar {
-    display: grid;
-    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    display: flex;
     align-items: center;
-    gap: 1.25rem;
-  }
-
-  .wordmark {
-    color: var(--training-ink, #202822);
-    font-family: var(--training-mono, monospace);
-    font-size: 1rem;
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .wordmark span {
-    color: var(--training-accent, #b34c37);
-  }
-
-  .all-courses {
-    color: var(--training-muted, #68716b);
-    font-size: 0.75rem;
-    text-decoration: none;
-  }
-
-  .all-courses:hover {
-    color: var(--training-accent, #b34c37);
-  }
-
-  .all-courses span {
-    margin-left: 0.25rem;
   }
 
   .columns {
@@ -154,92 +117,58 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
 
   .lesson-heading {
     padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--training-border, #d9ded8);
   }
 
   .lesson-kicker {
     margin: 0 0 0.85rem;
-    color: var(--training-accent, #b34c37);
-    font-family: var(--training-mono, monospace);
-    font-size: 0.68rem;
-    text-transform: uppercase;
   }
 
   .lesson-kicker span {
     padding: 0 0.35rem;
-    color: var(--training-border-strong, #a5ada6);
   }
 
   h1 {
     max-width: 18ch;
     margin: 0;
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 650;
-    letter-spacing: 0;
-    line-height: 1.08;
   }
 
   .lesson-content {
     padding-top: 1.25rem;
-    color: var(--training-body, #354139);
-    font-size: 1rem;
-    line-height: 1.75;
   }
 
   .lesson-content :global(h2),
   .lesson-content :global(h3),
   .lesson-content :global(h4) {
     scroll-margin-top: 1.5rem;
-    color: var(--training-ink, #202822);
-    font-weight: 650;
-    letter-spacing: 0;
-    line-height: 1.25;
   }
 
   .lesson-content :global(h2) {
     margin: 2.3rem 0 0.8rem;
-    font-size: 1.55rem;
   }
 
   .lesson-content :global(h3) {
     margin: 1.8rem 0 0.6rem;
-    font-size: 1.2rem;
   }
 
   .lesson-content :global(p) {
     margin: 0.9rem 0;
   }
 
-  .lesson-content :global(a) {
-    color: var(--training-link, #315c74);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.16em;
-  }
-
-  .lesson-content :global(code) {
-    padding: 0.1em 0.3em;
-    background: var(--training-code, #f0eee8);
-    font-family: var(--training-mono, monospace);
-    font-size: 0.87em;
+  .lesson-content :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 2rem auto;
   }
 
   .lesson-content :global(pre) {
     overflow-x: auto;
     padding: 1rem 1.15rem;
-    background: var(--training-code, #f0eee8);
-    line-height: 1.55;
-  }
-
-  .lesson-content :global(pre code) {
-    padding: 0;
-    background: transparent;
   }
 
   .lesson-content :global(blockquote) {
     margin: 1.5rem 0;
     padding: 0.15rem 1rem;
-    border-left: 3px solid var(--training-accent, #b34c37);
-    color: var(--training-muted, #68716b);
   }
 
   .lesson-content :global(li + li) {
@@ -251,34 +180,17 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
     justify-content: space-between;
     gap: 1rem;
     padding-top: 1.4rem;
-    border-top: 1px solid var(--training-border, #d9ded8);
   }
 
   .lesson-nav a {
     display: grid;
     gap: 0.3rem;
     max-width: 48%;
-    color: var(--training-ink, #202822);
-    text-decoration: none;
   }
 
   .lesson-nav a.next {
     margin-left: auto;
     text-align: right;
-  }
-
-  .lesson-nav a:hover strong {
-    color: var(--training-accent, #b34c37);
-  }
-
-  .lesson-nav span {
-    color: var(--training-muted, #68716b);
-    font-size: 0.68rem;
-  }
-
-  .lesson-nav strong {
-    font-size: 0.82rem;
-    line-height: 1.4;
   }
 
   @media (max-width: 1050px) {
@@ -309,10 +221,6 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
     .topbar :global(.breadcrumbs li:last-child) {
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .all-courses {
-      display: none;
     }
 
     .columns {

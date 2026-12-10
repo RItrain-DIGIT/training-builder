@@ -49,16 +49,6 @@ const pageTitle = `${title} | ${courseName}`;
       name="description"
       content={entry.data.description ?? entry.data.courseDescription ?? title}
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin="anonymous"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
     <title>{pageTitle}</title>
   </head>
   <body>
@@ -81,10 +71,6 @@ const pageTitle = `${title} | ${courseName}`;
   *::before,
   *::after {
     box-sizing: border-box;
-  }
-
-  html {
-    background: #fffefa;
   }
 
   body {

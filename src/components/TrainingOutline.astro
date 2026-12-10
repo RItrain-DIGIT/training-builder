@@ -39,14 +39,6 @@ const { headings } = Astro.props;
     top: 1.5rem;
     align-self: start;
     padding: 1.8rem 0 1.5rem 1.1rem;
-    color: var(--training-muted, #68716b);
-  }
-
-  .eyebrow {
-    color: var(--training-ink, #202822);
-    font-family: var(--training-mono, monospace);
-    font-size: 0.65rem;
-    text-transform: uppercase;
   }
 
   ol {
@@ -63,23 +55,11 @@ const { headings } = Astro.props;
 
   a {
     display: block;
-    border-left: 1px solid var(--training-border, #d9ded8);
     padding-left: 0.75rem;
-    color: inherit;
-    font-size: 0.73rem;
-    line-height: 1.45;
-    text-decoration: none;
-  }
-
-  a:hover,
-  a[aria-current="location"] {
-    border-left: 2px solid var(--training-accent, #b34c37);
-    color: var(--training-ink, #202822);
   }
 
   .empty {
     margin: 1rem 0 0;
-    font-size: 0.75rem;
   }
 
   @media (max-width: 1050px) {
