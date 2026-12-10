@@ -1,4 +1,5 @@
 ---
+import MainLayout from "../layouts/MainLayout.astro";
 import {
   getTrainingEntries,
   resolveCourseSlug,
@@ -26,18 +27,13 @@ const courses = courseSlugs.map((slug) => {
     href: resolveLessonHref(firstLesson),
   };
 });
+const pageTitle = "Training courses";
+const pageDescription = "Catalogue of training courses";
 ---
 
-<!-- TODO: VFS-14122 remove redundnancy with ...slug.astro (common layout) -->
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Training courses</title>
-  </head>
-  <body>
-    <header class="topbar">
+<!-- TODO: VFS-14122 support for yml configuration file for project: title, description, footer -->
+<MainLayout title={pageTitle} description={pageDescription}>
+<header class="topbar">
       <span class="topbar-label">Training library</span>
       <span class="course-total"
         >COURSES / {String(courses.length).padStart(2, "0")}</span
@@ -89,8 +85,7 @@ const courses = courseSlugs.map((slug) => {
         <span>Training Builder PoC</span>
       </footer>
     </main>
-  </body>
-</html>
+</MainLayout>
 
 <style>
   :global(*) {
