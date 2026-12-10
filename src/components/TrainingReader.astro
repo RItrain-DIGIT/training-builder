@@ -13,6 +13,7 @@ interface Props {
   lessonTitle: string;
   lessons: TrainingLink[];
   headings: OutlineHeading[];
+  coursesHref?: string;
 }
 
 const {
@@ -23,6 +24,7 @@ const {
   lessonTitle,
   lessons,
   headings,
+  coursesHref = "/",
 } = Astro.props;
 const activeIndex = lessons.findIndex((lesson) => lesson.id === lessonId);
 const previousLesson = activeIndex > 0 ? lessons[activeIndex - 1] : undefined;
@@ -32,7 +34,12 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
 <training-progress data-course-id={courseId}>
   <div class="reader">
     <header class="topbar">
-      <TrainingBreadcrumbs {courseTitle} {courseHref} {lessonTitle} />
+      <TrainingBreadcrumbs
+        courseTitle={courseTitle}
+        courseHref={courseHref}
+        lessonTitle={lessonTitle}
+        coursesHref={coursesHref}
+      />
     </header>
 
     <div class="columns">
