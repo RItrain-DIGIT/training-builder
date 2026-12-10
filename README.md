@@ -131,3 +131,29 @@ links for your app's URL structure and pass the current lesson, course details,
 navigation links, and headings to `TrainingReader`, placing the rendered
 content in its default slot as shown above. This keeps content loading and
 routing in your app while reusing the reader UI from this package.
+
+The package also exports helpers and types for the `trainings` collection from
+`training-builder/trainings`. For example:
+
+```ts
+import {
+  getCourseLessons,
+  getTrainingEntries,
+  resolveCourseSlug,
+} from 'training-builder/trainings';
+
+const entries = await getTrainingEntries();
+const courseSlug = resolveCourseSlug(entries[0]);
+const lessons = getCourseLessons(entries, courseSlug);
+```
+
+Validate a training content directory with `training-builder/validate-markdown-files`:
+
+```ts
+import { validateMarkdownFiles } from 'training-builder/validate-markdown-files';
+
+validateMarkdownFiles('./src/content/trainings');
+```
+
+The directory must contain a subdirectory for each course. Markdown files at
+the root and files named `index.md` are rejected.

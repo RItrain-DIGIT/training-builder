@@ -7,7 +7,9 @@
   "exports": {
     ".": "./src/components/index.ts",
     "./components": "./src/components/index.ts",
-    "./components/*": "./src/components/*.astro"
+    "./components/*": "./src/components/*.astro",
+    "./trainings": "./src/lib/trainings.ts",
+    "./validate-markdown-files": "./src/lib/validate-markdown-files.ts"
   },
   "files": [
     "src/components",
