@@ -2,22 +2,22 @@
 import { render } from "astro:content";
 import TrainingReader from "../../components/TrainingReader.astro";
 import {
-  courseSlug,
-  courseTitle,
+  resolveCourseSlug,
+  resolveCourseTitle,
   getCourseLessons,
   getTrainingEntries,
-  lessonHref,
-  lessonSlug,
-  lessonTitle,
-  toTrainingLinks,
+  resolveLessonHref,
+  resolveLessonSlug,
+  resolveLessonTitle,
+  createTrainingLinks,
   type TrainingEntry,
 } from "../../lib/trainings";
 
 export async function getStaticPaths() {
   const entries = await getTrainingEntries();
   return entries.map((entry) => {
-    const course = courseSlug(entry);
-    const lesson = lessonSlug(entry);
+    const course = resolveCourseSlug(entry);
+    const lesson = resolveLessonSlug(entry);
     return {
       params: { slug: `${course}/${lesson}` },
       props: { entry },
@@ -27,16 +27,16 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props as { entry: TrainingEntry };
 const allEntries = await getTrainingEntries();
-const currentCourse = courseSlug(entry);
+const currentCourse = resolveCourseSlug(entry);
 const lessons = getCourseLessons(allEntries, currentCourse);
 const firstLesson = lessons[0] ?? entry;
-const title = lessonTitle(entry);
-const courseName = courseTitle(entry);
+const title = resolveLessonTitle(entry);
+const courseName = resolveCourseTitle(entry);
 const { Content, headings } = await render(entry);
 const outlineHeadings = headings
   .filter((heading) => heading.depth > 1 && heading.depth < 4)
   .map(({ depth, slug, text }) => ({ depth, slug, text }));
-const links = toTrainingLinks(lessons);
+const links = createTrainingLinks(lessons);
 const pageTitle = `${title} | ${courseName}`;
 ---
 
@@ -65,7 +65,7 @@ const pageTitle = `${title} | ${courseName}`;
     <TrainingReader
       courseId={currentCourse}
       courseTitle={courseName}
-      courseHref={lessonHref(firstLesson)}
+      courseHref={resolveLessonHref(firstLesson)}
       lessonId={entry.id}
       lessonTitle={title}
       lessons={links}
