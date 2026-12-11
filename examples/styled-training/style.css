@@ -40,4 +40,16 @@
 
 :root {
   --training-font: "Quicksand";
+  --training-primary-text: #17382b;
+  --training-accent: #2f7954;
+  --training-link: #246b4d;
+  --training-hover: #f0f7f1;
+  --training-border: #d7e5da;
+  --training-background: #fff;
+  --training-body: #34493b;
+  --training-muted: #66786d;
+  --training-selected: #e6f2e9;
+  --training-border-strong: #a4beab;
+  --training-complete: #347a50;
+  --training-focus: #8bbf99;
 }
