@@ -4,12 +4,15 @@ import { relative, resolve, sep } from "node:path";
 export function validateMarkdownFiles(
   directory: string,
   rootDirectory = directory,
+  ...ignoredDirectories: string[]
 ): void {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const filePath = resolve(directory, entry.name);
 
     if (entry.isDirectory()) {
-      validateMarkdownFiles(filePath, rootDirectory);
+      if (!ignoredDirectories.includes(filePath)) {
+        validateMarkdownFiles(filePath, rootDirectory, ...ignoredDirectories);
+      }
       continue;
     }
 

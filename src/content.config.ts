@@ -2,7 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { basename, resolve } from "node:path";
-import { existsSync, lstatSync, realpathSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
 import { validateMarkdownFiles } from "./lib/validate-markdown-files";
 
 /** Relative or absolute training directory path from env. */
@@ -15,35 +15,42 @@ if (!trainingDirArg) {
 
 // process.cwd() resolves symlinks; PWD keeps the path as seen by the shell.
 const cwd = process.env.PWD ?? process.cwd();
-const trainingDirectory = resolve(cwd, trainingDirArg);
-const projectDirectory = basename(cwd);
+const trainingDirectoryPath = resolve(cwd, trainingDirArg);
+const builderDirectoryName = basename(cwd);
 
-if (!existsSync(trainingDirectory)) {
-  console.error(`Training directory ${trainingDirectory} does not exist`);
+if (!existsSync(trainingDirectoryPath)) {
+  console.error(`Training directory ${trainingDirectoryPath} does not exist`);
   process.exit(1);
 }
 
-// Protect from circular symlink from content directory to training-builder
-const projectSymlink = resolve(trainingDirectory, projectDirectory);
-const isProjectSymlink =
-  existsSync(projectSymlink) &&
-  lstatSync(projectSymlink).isSymbolicLink() &&
-  realpathSync(projectSymlink) === realpathSync(process.cwd());
+// Assume potential path of builder inside training directory.
+const internalBuilderPath = resolve(
+  trainingDirectoryPath,
+  builderDirectoryName,
+);
+// Check if if builder is inside the training directory.
+const isInternalBuilderDirectory =
+  existsSync(internalBuilderPath) &&
+  realpathSync(internalBuilderPath) === realpathSync(cwd);
 
-if (isProjectSymlink) {
+if (isInternalBuilderDirectory) {
   console.log(
     "NOTE: The TRAINING_DIR contains reference to training-builder directory. Its content will be ignored.",
   );
 }
 
-validateMarkdownFiles(trainingDirectory);
+validateMarkdownFiles(
+  trainingDirectoryPath,
+  trainingDirectoryPath,
+  isInternalBuilderDirectory ? internalBuilderPath : undefined,
+);
 
 const training = defineCollection({
   loader: glob({
-    base: trainingDirectory,
+    base: trainingDirectoryPath,
     pattern: [
       "**/*.md",
-      ...(isProjectSymlink ? [`!${projectDirectory}/**`] : []),
+      ...(isInternalBuilderDirectory ? [`!${builderDirectoryName}/**`] : []),
     ],
   }),
   schema: z.object({
