@@ -17,6 +17,7 @@ interface Props {
   lessons: TrainingLink[];
   headings: OutlineHeading[];
   coursesCatalogHref?: string;
+  outlineHidden?: boolean;
 }
 
 const {
@@ -28,6 +29,7 @@ const {
   lessons,
   headings,
   coursesCatalogHref = "/",
+  outlineHidden = false,
 } = Astro.props;
 const activeIndex = lessons.findIndex((lesson) => lesson.id === lessonId);
 const previousLesson = activeIndex > 0 ? lessons[activeIndex - 1] : undefined;
@@ -45,7 +47,7 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
       />
     </header>
 
-    <div class="columns">
+    <div class={`columns ${outlineHidden ? "columns--without-outline" : ""}`}>
       <!-- TODO: VFS-14122 change name of this component, maybe CourseSidebar? -->
       <TrainingSidebar {courseTitle} {lessons} activeLessonId={lessonId} />
 
@@ -64,7 +66,7 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
         <TrainingLessonNavigation {previousLesson} {nextLesson} />
       </main>
 
-      <TrainingOutline {headings} />
+      {!outlineHidden && <TrainingOutline {headings} />}
     </div>
   </div>
 </training-progress>
@@ -100,6 +102,11 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
       );
     gap: clamp(1.5rem, 3vw, 3.25rem);
     align-items: start;
+  }
+
+  .columns.columns--without-outline {
+    grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw);
   }
 
   .lesson {
