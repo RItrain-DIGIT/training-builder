@@ -7,13 +7,12 @@ const { lessonId } = Astro.props;
 ---
 
 <!-- TODO: VFS-14122 change name, maybe LessonCompletionToggle -->
-
 <label class="completion-control">
   <input type="checkbox" data-lesson-completion data-lesson-id={lessonId} />
   <span>Mark this lesson as complete</span>
 </label>
 
-<style>
+<style is:global>
   .completion-control {
     display: flex;
     align-items: center;
@@ -35,7 +34,7 @@ const { lessonId } = Astro.props;
     background: var(--training-hover);
   }
 
-  input {
+  .completion-control input {
     width: 1.1rem;
     height: 1.1rem;
     margin: 0;

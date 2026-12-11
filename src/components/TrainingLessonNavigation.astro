@@ -10,25 +10,29 @@ const { previousLesson, nextLesson } = Astro.props;
 ---
 
 <nav class="lesson-nav" aria-label="Lesson navigation">
-  {previousLesson ? (
-    <a href={previousLesson.href}>
-      <span>Previous</span>
-      <strong>{previousLesson.title}</strong>
-    </a>
-  ) : (
-    <span />
-  )}
-  {nextLesson ? (
-    <a class="next" href={nextLesson.href}>
-      <span>Next</span>
-      <strong>{nextLesson.title}</strong>
-    </a>
-  ) : (
-    <span />
-  )}
+  {
+    previousLesson ? (
+      <a href={previousLesson.href}>
+        <span>Previous</span>
+        <strong>{previousLesson.title}</strong>
+      </a>
+    ) : (
+      <span />
+    )
+  }
+  {
+    nextLesson ? (
+      <a class="next" href={nextLesson.href}>
+        <span>Next</span>
+        <strong>{nextLesson.title}</strong>
+      </a>
+    ) : (
+      <span />
+    )
+  }
 </nav>
 
-<style>
+<style is:global>
   .lesson-nav {
     display: flex;
     justify-content: space-between;

@@ -17,11 +17,10 @@ const { total } = Astro.props;
     data-progress-meter
     max={total}
     value="0"
-    aria-label="Completed lessons"
-  ></progress>
+    aria-label="Completed lessons"></progress>
 </div>
 
-<style>
+<style is:global>
   .module-progress {
     display: grid;
     gap: 0.55rem;
@@ -30,21 +29,24 @@ const { total } = Astro.props;
     font-size: 0.82rem;
   }
 
-  .progress-copy {
+  .module-progress .progress-copy {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
   }
 
-  .progress-count {
+  .module-progress .progress-count {
     color: var(--training-primary-text);
     font-weight: 600;
   }
 
-  progress {
+  .module-progress progress {
     display: block;
     width: 100%;
     height: 0.45rem;
     accent-color: var(--training-accent);
+  }
+  .module-progress progress::-moz-progress-bar {
+    background-color: var(--training-accent);
   }
 </style>

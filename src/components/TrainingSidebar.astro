@@ -11,7 +11,7 @@ interface Props {
 const { moduleTitle, lessons, activeLessonId } = Astro.props;
 ---
 
-<aside class="sidebar" aria-label="Module navigation">
+<aside class="sidebar training-builder-sidebar" aria-label="Module navigation">
   <div class="sidebar-heading">
     <span class="eyebrow">Module contents</span>
     <h2>{moduleTitle}</h2>
@@ -19,56 +19,58 @@ const { moduleTitle, lessons, activeLessonId } = Astro.props;
   <ModuleProgress total={lessons.length} />
   <nav aria-label="Lessons">
     <ol>
-      {lessons.map((lesson, index) => (
-        <li>
-          <a
-            href={lesson.href}
-            data-progress-lesson={lesson.id}
-            aria-current={lesson.id === activeLessonId ? "page" : undefined}
-          >
-            <span class="lesson-index">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span class="lesson-title">{lesson.title}</span>
-            <span
-              class="completion-dot"
-              data-progress-indicator={lesson.id}
-              aria-hidden="true"
+      {
+        lessons.map((lesson, index) => (
+          <li>
+            <a
+              href={lesson.href}
+              data-progress-lesson={lesson.id}
+              aria-current={lesson.id === activeLessonId ? "page" : undefined}
             >
-              <span />
-            </span>
-          </a>
-        </li>
-      ))}
+              <span class="lesson-index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span class="lesson-title">{lesson.title}</span>
+              <span
+                class="completion-dot"
+                data-progress-indicator={lesson.id}
+                aria-hidden="true"
+              >
+                <span />
+              </span>
+            </a>
+          </li>
+        ))
+      }
     </ol>
   </nav>
 </aside>
 
-<style>
-  .sidebar {
+<style is:global>
+  .training-builder-sidebar {
     align-self: stretch;
     min-width: 0;
     padding: 1.8rem 1.1rem 2rem 0;
     border-right: 1px solid var(--training-border);
   }
 
-  .sidebar-heading {
+  .training-builder-sidebar .sidebar-heading {
     padding-bottom: 1.1rem;
     border-bottom: 1px solid var(--training-border);
   }
 
-  .eyebrow {
+  .training-builder-sidebar .eyebrow {
     color: var(--training-accent);
     font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
   }
 
-  h2 {
+  .training-builder-sidebar .sidebar-heading h2 {
     margin: 0.5rem 0 0;
   }
 
-  ol {
+  .training-builder-sidebar nav ol {
     display: grid;
     gap: 0.2rem;
     margin: 0;
@@ -76,7 +78,7 @@ const { moduleTitle, lessons, activeLessonId } = Astro.props;
     list-style: none;
   }
 
-  a {
+  .training-builder-sidebar nav a {
     display: grid;
     grid-template-columns: 1.75rem minmax(0, 1fr) 1rem;
     align-items: start;
@@ -93,25 +95,25 @@ const { moduleTitle, lessons, activeLessonId } = Astro.props;
       border-color 140ms ease;
   }
 
-  a:hover {
+  .training-builder-sidebar nav a:hover {
     color: var(--training-primary-text);
     background: var(--training-hover);
   }
 
-  a[aria-current="page"] {
+  .training-builder-sidebar nav a[aria-current="page"] {
     border-left-color: var(--training-accent);
     color: var(--training-primary-text);
     background: var(--training-selected);
     font-weight: 600;
   }
 
-  .lesson-index {
+  .training-builder-sidebar .lesson-index {
     padding-top: 0.08rem;
     color: var(--training-muted);
     font-size: 0.78rem;
   }
 
-  .completion-dot {
+  .training-builder-sidebar .completion-dot {
     display: grid;
     place-items: center;
     box-sizing: border-box;
@@ -122,7 +124,7 @@ const { moduleTitle, lessons, activeLessonId } = Astro.props;
     border-radius: 50%;
   }
 
-  .completion-dot span {
+  .training-builder-sidebar .completion-dot span {
     width: 0.36rem;
     height: 0.36rem;
     border-radius: 50%;
@@ -134,41 +136,41 @@ const { moduleTitle, lessons, activeLessonId } = Astro.props;
       transform 140ms ease;
   }
 
-  .completion-dot.is-complete {
+  .training-builder-sidebar .completion-dot.is-complete {
     border-color: var(--training-complete);
   }
 
-  .completion-dot.is-complete span {
+  .training-builder-sidebar .completion-dot.is-complete span {
     opacity: 1;
     transform: scale(1);
   }
 
   @media (max-width: 760px) {
-    .sidebar {
+    .training-builder-sidebar {
       width: 100%;
       padding: 1rem 0;
       border-right: 0;
       border-bottom: 1px solid var(--training-border);
     }
 
-    .sidebar-heading {
+    .training-builder-sidebar .sidebar-heading {
       padding-bottom: 0;
       border-bottom: 0;
     }
 
-    .sidebar nav {
+    .training-builder-sidebar nav {
       width: 100%;
       max-width: 100%;
       overflow-x: auto;
     }
 
-    .sidebar nav ol {
+    .training-builder-sidebar nav ol {
       display: flex;
       width: max-content;
       max-width: 100%;
     }
 
-    .sidebar nav li {
+    .training-builder-sidebar nav li {
       flex: 0 0 min(13rem, 70vw);
     }
   }

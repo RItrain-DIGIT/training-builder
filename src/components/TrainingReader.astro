@@ -59,7 +59,7 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
           </p>
           <h1>{lessonTitle}</h1>
         </header>
-        <article class="lesson-content">
+        <article class="lesson-content prose">
           <slot />
         </article>
         <TrainingCompletion {lessonId} />
@@ -71,7 +71,7 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
   </div>
 </training-progress>
 
-<style>
+<style is:global>
   training-progress {
     display: block;
     min-height: 100vh;
@@ -79,19 +79,19 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
     background: var(--training-background);
   }
 
-  .reader {
+  training-progress .reader {
     width: 100%;
     margin: 0 auto;
   }
 
-  .topbar {
+  training-progress .topbar {
     display: flex;
     align-items: center;
     padding: 0 max(1.5rem, calc((100vw - 1440px) / 2));
     border-bottom: 1px solid var(--training-border);
   }
 
-  .columns {
+  training-progress .columns {
     width: min(100% - 3rem, 1440px);
     min-height: calc(100vh - 3.75rem);
     margin: 0 auto;
@@ -104,23 +104,23 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
     align-items: start;
   }
 
-  .columns.columns--without-outline {
+  training-progress .columns.columns--without-outline {
     grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr);
     gap: clamp(1.5rem, 3vw);
   }
 
-  .lesson {
+  training-progress .lesson {
     min-width: 0;
     max-width: 52rem;
     padding: 3.1rem 0 4rem;
   }
 
-  .lesson-heading {
+  training-progress .lesson-heading {
     padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--training-border);
   }
 
-  .lesson-kicker {
+  training-progress .lesson-kicker {
     margin: 0 0 0.85rem;
     color: var(--training-muted);
     font-size: 0.78rem;
@@ -128,48 +128,48 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
     text-transform: uppercase;
   }
 
-  .lesson-kicker span {
+  training-progress .lesson-kicker span {
     padding: 0 0.35rem;
   }
 
-  h1 {
+  training-progress .lesson-heading h1 {
     margin: 0;
     color: var(--training-primary-text);
   }
 
-  .lesson-content {
+  training-progress .lesson-content {
     padding-top: 1.25rem;
     color: var(--training-body);
     line-height: 1.7;
   }
 
   @media (max-width: 1050px) {
-    .columns {
+    training-progress .columns {
       grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
     }
   }
 
   @media (max-width: 760px) {
-    .topbar {
+    training-progress .topbar {
       padding: 0 1rem;
     }
 
-    .columns {
+    training-progress .columns {
       width: min(100% - 2rem, 52rem);
     }
 
-    .columns {
+    training-progress .columns {
       display: flex;
       flex-direction: column;
       gap: 0;
     }
 
-    .sidebar,
-    .lesson {
+    training-progress .sidebar,
+    training-progress .lesson {
       width: 100%;
     }
 
-    .lesson {
+    training-progress .lesson {
       padding-top: 2rem;
     }
   }

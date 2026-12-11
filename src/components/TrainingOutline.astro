@@ -8,31 +8,33 @@ interface Props {
 const { headings } = Astro.props;
 ---
 
-<aside class="outline" aria-label="On this page">
+<aside class="training-builder-outline outline" aria-label="On this page">
   <span class="eyebrow">On this page</span>
-  {headings.length ? (
-    <nav>
-      <ol>
-        {headings.map((heading, index) => (
-          <li class:list={{ nested: heading.depth > 2 }}>
-            <a
-              href={`#${heading.slug}`}
-              data-outline-link={heading.slug}
-              aria-current={index === 0 ? "location" : undefined}
-            >
-              {heading.text}
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  ) : (
-    <p class="empty">No headings on this page</p>
-  )}
+  {
+    headings.length ? (
+      <nav>
+        <ol>
+          {headings.map((heading, index) => (
+            <li class:list={{ nested: heading.depth > 2 }}>
+              <a
+                href={`#${heading.slug}`}
+                data-outline-link={heading.slug}
+                aria-current={index === 0 ? "location" : undefined}
+              >
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    ) : (
+      <p class="empty">No headings on this page</p>
+    )
+  }
 </aside>
 
-<style>
-  .outline {
+<style is:global>
+  .training-builder-outline {
     position: sticky;
     top: 1.5rem;
     align-self: start;
@@ -40,14 +42,14 @@ const { headings } = Astro.props;
     color: var(--training-muted);
   }
 
-  .eyebrow {
+  .training-builder-outline .eyebrow {
     color: var(--training-primary-text);
     font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
   }
 
-  ol {
+  .training-builder-outline ol {
     display: grid;
     gap: 0.85rem;
     margin: 1rem 0 0;
@@ -55,11 +57,11 @@ const { headings } = Astro.props;
     list-style: none;
   }
 
-  li.nested {
+  .training-builder-outline li.nested {
     padding-left: 0.75rem;
   }
 
-  a {
+  .training-builder-outline a {
     display: block;
     padding-left: 0.75rem;
     border-left: 1px solid var(--training-border);
@@ -69,18 +71,18 @@ const { headings } = Astro.props;
     text-decoration: none;
   }
 
-  a:hover,
-  a[aria-current="location"] {
+  .training-builder-outline a:hover,
+  .training-builder-outline a[aria-current="location"] {
     border-left: 2px solid var(--training-accent);
     color: var(--training-primary-text);
   }
 
-  .empty {
+  .training-builder-outline .empty {
     margin: 1rem 0 0;
   }
 
   @media (max-width: 1050px) {
-    .outline {
+    .training-builder-outline {
       display: none;
     }
   }

@@ -93,8 +93,9 @@ const headings = [{ depth: 2, slug: 'first-steps', text: 'First steps' }];
 
 The reader composes `TrainingBreadcrumbs`, `TrainingSidebar`, `ModuleProgress`, `TrainingCompletion`, and `TrainingOutline`. They are also exported individually from `training-builder/components`. Completion state is stored per module and lesson in the browser's `localStorage`; no account or server is required.
 
-The components use scoped Astro styles and can be themed from the training root's
-`style.css` with inherited CSS variables:
+The components use global styles, so a host app can override their selectors.
+They can also be themed from the training root's `style.css` with inherited CSS
+variables:
 
 | Token                      | Meaning                               |
 | -------------------------- | ------------------------------------- |
