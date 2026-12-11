@@ -11,10 +11,30 @@ const hasTrainingStylesheet = getTrainingStylesheetPath() !== undefined;
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     {description && <meta name="description" content={description} />}
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
-    />
+    <link rel="stylesheet" href="/default-config.css" />
+    <style is:global>
+      body {
+        font-family: var(--training-font);
+        line-height: 1.55;
+        color: var(--training-body);
+        background: var(--training-background);
+      }
+
+      a {
+        color: var(--training-link);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.16em;
+      }
+
+      a:hover {
+        color: var(--training-primary-text);
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--training-focus);
+        outline-offset: 3px;
+      }
+    </style>
     {hasTrainingStylesheet && (
       <link rel="stylesheet" href="/training-styles.css" />
     )}
@@ -24,9 +44,3 @@ const hasTrainingStylesheet = getTrainingStylesheetPath() !== undefined;
     <slot />
   </body>
 </html>
-
-<style is:global>
-  body {
-    font-family: var(--training-font, "Inter", sans-serif);
-  }
-</style>

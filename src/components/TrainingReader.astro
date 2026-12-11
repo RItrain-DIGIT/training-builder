@@ -73,19 +73,26 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
   training-progress {
     display: block;
     min-height: 100vh;
+    color: var(--training-body);
+    background: var(--training-background);
   }
 
   .reader {
-    width: min(100% - 3rem, 1440px);
+    width: 100%;
     margin: 0 auto;
   }
 
   .topbar {
     display: flex;
     align-items: center;
+    padding: 0 max(1.5rem, calc((100vw - 1440px) / 2));
+    border-bottom: 1px solid var(--training-border);
   }
 
   .columns {
+    width: min(100% - 3rem, 1440px);
+    min-height: calc(100vh - 3.75rem);
+    margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr) minmax(
         11rem,
@@ -103,10 +110,15 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
 
   .lesson-heading {
     padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--training-border);
   }
 
   .lesson-kicker {
     margin: 0 0 0.85rem;
+    color: var(--training-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
   }
 
   .lesson-kicker span {
@@ -114,51 +126,14 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
   }
 
   h1 {
-    max-width: 18ch;
     margin: 0;
+    color: var(--training-primary-text);
   }
 
   .lesson-content {
     padding-top: 1.25rem;
-  }
-
-  .lesson-content :global(h2),
-  .lesson-content :global(h3),
-  .lesson-content :global(h4) {
-    scroll-margin-top: 1.5rem;
-  }
-
-  .lesson-content :global(h2) {
-    margin: 2.3rem 0 0.8rem;
-  }
-
-  .lesson-content :global(h3) {
-    margin: 1.8rem 0 0.6rem;
-  }
-
-  .lesson-content :global(p) {
-    margin: 0.9rem 0;
-  }
-
-  .lesson-content :global(img) {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin: 2rem auto;
-  }
-
-  .lesson-content :global(pre) {
-    overflow-x: auto;
-    padding: 1rem 1.15rem;
-  }
-
-  .lesson-content :global(blockquote) {
-    margin: 1.5rem 0;
-    padding: 0.15rem 1rem;
-  }
-
-  .lesson-content :global(li + li) {
-    margin-top: 0.35rem;
+    color: var(--training-body);
+    line-height: 1.7;
   }
 
   @media (max-width: 1050px) {
@@ -168,27 +143,12 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
   }
 
   @media (max-width: 760px) {
-    .reader {
-      width: min(100% - 2rem, 52rem);
-    }
-
     .topbar {
-      grid-template-columns: 2rem minmax(0, 1fr);
-      gap: 0.75rem;
+      padding: 0 1rem;
     }
 
-    .topbar :global(.breadcrumbs) {
-      overflow: hidden;
-    }
-
-    .topbar :global(.breadcrumbs ol) {
-      overflow: hidden;
-      white-space: nowrap;
-    }
-
-    .topbar :global(.breadcrumbs li:last-child) {
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .columns {
+      width: min(100% - 2rem, 52rem);
     }
 
     .columns {
@@ -204,6 +164,88 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
 
     .lesson {
       padding-top: 2rem;
+    }
+  }
+</style>
+
+<style is:global>
+  training-progress .lesson-content h2,
+  training-progress .lesson-content h3,
+  training-progress .lesson-content h4 {
+    scroll-margin-top: 1.5rem;
+    color: var(--training-primary-text);
+  }
+
+  training-progress .lesson-content h2 {
+    margin: 2.3rem 0 0.8rem;
+  }
+
+  training-progress .lesson-content h3 {
+    margin: 1.8rem 0 0.6rem;
+  }
+
+  training-progress .lesson-content p {
+    margin: 0.9rem 0;
+  }
+
+  training-progress .lesson-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 2rem auto;
+  }
+
+  training-progress .lesson-content a {
+    color: var(--training-link);
+  }
+
+  training-progress .lesson-content a:hover {
+    color: var(--training-accent);
+  }
+
+  training-progress .lesson-content code {
+    padding: 0.1em 0.3em;
+    border-radius: 2px;
+    color: var(--training-primary-text);
+    background: var(--training-hover);
+  }
+
+  training-progress .lesson-content pre {
+    overflow-x: auto;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--training-border);
+    background: var(--training-hover);
+  }
+
+  training-progress .lesson-content pre code {
+    padding: 0;
+    background: transparent;
+  }
+
+  training-progress .lesson-content blockquote {
+    margin: 1.5rem 0;
+    padding: 0.15rem 1rem;
+    border-left: 3px solid var(--training-accent);
+    color: var(--training-muted);
+  }
+
+  training-progress .lesson-content li + li {
+    margin-top: 0.35rem;
+  }
+
+  @media (max-width: 760px) {
+    training-progress .topbar .breadcrumbs {
+      overflow: hidden;
+    }
+
+    training-progress .topbar .breadcrumbs ol {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    training-progress .topbar .breadcrumbs li:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
 </style>

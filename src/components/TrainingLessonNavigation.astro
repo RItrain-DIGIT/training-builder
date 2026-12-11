@@ -10,26 +10,22 @@ const { previousLesson, nextLesson } = Astro.props;
 ---
 
 <nav class="lesson-nav" aria-label="Lesson navigation">
-  {
-    previousLesson ? (
-      <a href={previousLesson.href}>
-        <span>Previous</span>
-        <strong>{previousLesson.title}</strong>
-      </a>
-    ) : (
-      <span />
-    )
-  }
-  {
-    nextLesson ? (
-      <a class="next" href={nextLesson.href}>
-        <span>Next</span>
-        <strong>{nextLesson.title}</strong>
-      </a>
-    ) : (
-      <span />
-    )
-  }
+  {previousLesson ? (
+    <a href={previousLesson.href}>
+      <span>Previous</span>
+      <strong>{previousLesson.title}</strong>
+    </a>
+  ) : (
+    <span />
+  )}
+  {nextLesson ? (
+    <a class="next" href={nextLesson.href}>
+      <span>Next</span>
+      <strong>{nextLesson.title}</strong>
+    </a>
+  ) : (
+    <span />
+  )}
 </nav>
 
 <style>
@@ -38,12 +34,28 @@ const { previousLesson, nextLesson } = Astro.props;
     justify-content: space-between;
     gap: 1rem;
     padding-top: 1.4rem;
+    border-top: 1px solid var(--training-border);
   }
 
   .lesson-nav a {
     display: grid;
     gap: 0.3rem;
     max-width: 48%;
+    color: var(--training-primary-text);
+    text-decoration: none;
+  }
+
+  .lesson-nav a:hover strong {
+    color: var(--training-accent);
+  }
+
+  .lesson-nav span {
+    color: var(--training-muted);
+    font-size: 0.8rem;
+  }
+
+  .lesson-nav strong {
+    font-weight: 600;
   }
 
   .lesson-nav a.next {

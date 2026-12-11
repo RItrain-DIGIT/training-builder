@@ -93,7 +93,44 @@ const headings = [{ depth: 2, slug: 'first-steps', text: 'First steps' }];
 
 The reader composes `TrainingBreadcrumbs`, `TrainingSidebar`, `CourseProgress`, `TrainingCompletion`, and `TrainingOutline`. They are also exported individually from `training-builder/components`. Completion state is stored per course and lesson in the browser's `localStorage`; no account or server is required.
 
-The components use scoped Astro styles and can be themed with inherited CSS variables, including `--training-paper`, `--training-ink`, `--training-muted`, `--training-accent`, `--training-complete`, `--training-border`, `--training-font`, and `--training-mono`.
+The components use scoped Astro styles and can be themed from the training root's
+`style.css` with inherited CSS variables:
+
+| Token                      | Meaning                               |
+| -------------------------- | ------------------------------------- |
+| `--training-background`    | Page background                       |
+| `--training-primary-text`  | Primary text and headings             |
+| `--training-body`          | Main lesson body text                 |
+| `--training-muted`         | Secondary labels and descriptions     |
+| `--training-accent`        | Active states and emphasis            |
+| `--training-link`          | Link text                             |
+| `--training-hover`         | Background for hovered items and code |
+| `--training-selected`      | Background for the active lesson      |
+| `--training-border`        | Standard separators and outlines      |
+| `--training-border-strong` | More prominent indicator outlines     |
+| `--training-complete`      | Completed lesson indicator            |
+| `--training-focus`         | Keyboard focus ring                   |
+| `--training-font`          | Font stack for page text              |
+
+For example:
+
+```css
+:root {
+  --training-font: "Quicksand";
+  --training-primary-text: #17382b;
+  --training-accent: #2f7954;
+  --training-link: #246b4d;
+  --training-hover: #f0f7f1;
+  --training-border: #d7e5da;
+  --training-background: #fff;
+  --training-body: #34493b;
+  --training-muted: #66786d;
+  --training-selected: #e6f2e9;
+  --training-border-strong: #a4beab;
+  --training-complete: #347a50;
+  --training-focus: #8bbf99;
+}
+```
 
 ## Astro content collection
 

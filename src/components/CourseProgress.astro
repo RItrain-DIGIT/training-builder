@@ -9,13 +9,16 @@ const { total } = Astro.props;
 <div class="course-progress" aria-label="Course progress">
   <div class="progress-copy">
     <span>Course progress</span>
-    <span class="progress-count"><span data-progress-count>0</span> / {total}</span>
+    <span class="progress-count">
+      <span data-progress-count>0</span> / {total}
+    </span>
   </div>
   <progress
     data-progress-meter
     max={total}
     value="0"
-    aria-label="Completed lessons"></progress>
+    aria-label="Completed lessons"
+  ></progress>
 </div>
 
 <style>
@@ -23,6 +26,8 @@ const { total } = Astro.props;
     display: grid;
     gap: 0.55rem;
     margin: 1rem 0 1.35rem;
+    color: var(--training-muted);
+    font-size: 0.82rem;
   }
 
   .progress-copy {
@@ -31,8 +36,15 @@ const { total } = Astro.props;
     gap: 1rem;
   }
 
+  .progress-count {
+    color: var(--training-primary-text);
+    font-weight: 600;
+  }
+
   progress {
     display: block;
     width: 100%;
+    height: 0.45rem;
+    accent-color: var(--training-accent);
   }
 </style>

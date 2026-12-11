@@ -33,58 +33,60 @@ const pageDescription = "Catalogue of training courses";
 
 <!-- TODO: VFS-14122 support for yml configuration file for project: title, description, footer -->
 <MainLayout title={pageTitle} description={pageDescription}>
-<header class="topbar">
-      <span class="topbar-label">Training library</span>
-      <span class="course-total"
-        >COURSES / {String(courses.length).padStart(2, "0")}</span
-      >
-    </header>
+  <header class="topbar">
+    <span class="topbar-label">Training library</span>
+    <span class="course-total">
+      COURSES / {String(courses.length).padStart(2, "0")}
+    </span>
+  </header>
 
-    <main>
-      <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">Learning <span> / </span> Materials</p>
-        <h1 id="page-title">Training courses</h1>
-        <p class="intro-copy">Choose a course and learn at your own pace.</p>
-      </section>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">
+        Learning <span> / </span> Materials
+      </p>
+      <h1 id="page-title">Training courses</h1>
+      <p class="intro-copy">Choose a course and learn at your own pace.</p>
+    </section>
 
-      <section class="catalog" aria-label="Available courses">
-        <div class="catalog-heading">
-          <span>Course</span>
-          <span>Overview</span>
-          <span></span>
-        </div>
-        {
-          courses.length ? (
-            courses.map((course, index) => (
-              <a class="course-row" href={course.href}>
-                <span class="course-number">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span class="course-info">
-                  <strong>{course.title}</strong>
-                  <span>{course.description}</span>
-                </span>
-                <span class="lesson-count">
-                  {String(course.lessonCount).padStart(2, "0")} lessons
-                </span>
-                <span class="course-action" aria-hidden="true">
-                  -&gt;
-                </span>
-              </a>
-            ))
-          ) : (
-            <p class="empty">
-              No Markdown files found. Set <code>TRAININGS_DIR</code> to the
-              directory containing your courses.
-            </p>
-          )
-        }
-      </section>
+    <section class="catalog" aria-label="Available courses">
+      <div class="catalog-heading">
+        <span>Course</span>
+        <span>Overview</span>
+        <span></span>
+      </div>
+      {courses.length ? (
+        courses.map((course, index) => (
+          <a class="course-row" href={course.href}>
+            <span class="course-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span class="course-info">
+              <strong>{course.title}</strong>
+              <span>{course.description}</span>
+            </span>
+            <span class="lesson-count">
+              {course.lessonCount}{" "}
+              {`lesson${course.lessonCount === 1 ? "" : "s"}`}
+            </span>
+            <span class="course-action" aria-hidden="true">
+              {/* TODO: VFS-14122 arrow right icon? because -> is dependent on ligatures */}
+              -&gt;
+            </span>
+          </a>
+        ))
+      ) : (
+        <p class="empty">
+          No Markdown files found. Set <code>TRAININGS_DIR</code> to the
+          directory containing your courses.
+        </p>
+      )}
+    </section>
 
-      <footer>
-        <span>Training Builder PoC</span>
-      </footer>
-    </main>
+    <footer>
+      <span>Training Builder PoC</span>
+    </footer>
+  </main>
 </MainLayout>
 
 <style>
@@ -102,6 +104,18 @@ const pageDescription = "Catalogue of training courses";
     gap: 1.5rem;
     min-height: 4.25rem;
     padding: 0 max(2rem, calc((100vw - 1180px) / 2));
+    border-bottom: 1px solid var(--training-border);
+  }
+
+  .topbar-label {
+    color: var(--training-primary-text);
+    font-weight: 600;
+  }
+
+  .course-total {
+    margin-left: auto;
+    color: var(--training-muted);
+    font-size: 0.78rem;
   }
 
   main {
@@ -111,15 +125,29 @@ const pageDescription = "Catalogue of training courses";
 
   .intro {
     padding: clamp(4rem, 10vw, 8rem) 0 3.5rem;
+    border-bottom: 1px solid var(--training-border);
+  }
+
+  .eyebrow {
+    color: var(--training-accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .eyebrow span {
+    color: var(--training-muted);
   }
 
   h1 {
     margin: 0;
+    color: var(--training-primary-text);
   }
 
   .intro-copy {
     max-width: 35rem;
     margin: 1.5rem 0 0;
+    color: var(--training-body);
   }
 
   .catalog {
@@ -131,6 +159,10 @@ const pageDescription = "Catalogue of training courses";
     grid-template-columns: 3rem minmax(0, 1fr) 8rem 2rem;
     gap: 1rem;
     padding: 0 1rem 0.75rem;
+    color: var(--training-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
   }
 
   .catalog-heading span:first-child {
@@ -148,6 +180,20 @@ const pageDescription = "Catalogue of training courses";
     gap: 1rem;
     min-height: 7rem;
     padding: 1.2rem 1rem;
+    border-top: 1px solid var(--training-border);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 140ms ease;
+  }
+
+  .course-row:hover {
+    background: var(--training-hover);
+  }
+
+  .course-number,
+  .lesson-count {
+    color: var(--training-muted);
+    font-size: 0.82rem;
   }
 
   .course-info {
@@ -155,8 +201,26 @@ const pageDescription = "Catalogue of training courses";
     gap: 0.4rem;
   }
 
+  .course-info strong {
+    color: var(--training-primary-text);
+    font-size: 1.08rem;
+    font-weight: 600;
+  }
+
+  .course-info > span {
+    color: var(--training-muted);
+    font-size: 0.9rem;
+  }
+
+  .course-action {
+    color: var(--training-accent);
+    text-align: right;
+  }
+
   .empty {
     padding: 2rem 1rem;
+    border-top: 1px solid var(--training-border);
+    color: var(--training-muted);
   }
 
   footer {
@@ -164,6 +228,9 @@ const pageDescription = "Catalogue of training courses";
     justify-content: space-between;
     gap: 1rem;
     padding: 2rem 0 3rem;
+    border-top: 1px solid var(--training-border);
+    color: var(--training-muted);
+    font-size: 0.82rem;
   }
 
   @media (max-width: 650px) {

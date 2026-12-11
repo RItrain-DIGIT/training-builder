@@ -6,13 +6,22 @@ interface Props {
   coursesCatalogHref?: string;
 }
 
-const { courseTitle, courseHref, lessonTitle, coursesCatalogHref = "/" } = Astro.props;
+const {
+  courseTitle,
+  courseHref,
+  lessonTitle,
+  coursesCatalogHref = "/",
+} = Astro.props;
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb navigation">
   <ol>
-    <li><a href={coursesCatalogHref}>Courses</a></li>
-    <li><a href={courseHref}>{courseTitle}</a></li>
+    <li>
+      <a href={coursesCatalogHref}>Courses</a>
+    </li>
+    <li>
+      <a href={courseHref}>{courseTitle}</a>
+    </li>
     <li aria-current="page">{lessonTitle}</li>
   </ol>
 </nav>
@@ -22,6 +31,8 @@ const { courseTitle, courseHref, lessonTitle, coursesCatalogHref = "/" } = Astro
     min-height: 3.75rem;
     display: flex;
     align-items: center;
+    color: var(--training-muted);
+    font-size: 0.88rem;
   }
 
   ol {
@@ -36,8 +47,21 @@ const { courseTitle, courseHref, lessonTitle, coursesCatalogHref = "/" } = Astro
   li + li::before {
     content: "/";
     margin-right: 0.7rem;
+    color: var(--training-border-strong);
   }
 
   li[aria-current="page"] {
+    color: var(--training-primary-text);
+    font-weight: 600;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--training-accent);
+    text-decoration: underline;
   }
 </style>

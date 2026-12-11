@@ -19,41 +19,49 @@ const { courseTitle, lessons, activeLessonId } = Astro.props;
   <CourseProgress total={lessons.length} />
   <nav aria-label="Lessons">
     <ol>
-      {
-        lessons.map((lesson, index) => (
-          <li>
-            <a
-              href={lesson.href}
-              data-progress-lesson={lesson.id}
-              aria-current={lesson.id === activeLessonId ? "page" : undefined}
+      {lessons.map((lesson, index) => (
+        <li>
+          <a
+            href={lesson.href}
+            data-progress-lesson={lesson.id}
+            aria-current={lesson.id === activeLessonId ? "page" : undefined}
+          >
+            <span class="lesson-index">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span class="lesson-title">{lesson.title}</span>
+            <span
+              class="completion-dot"
+              data-progress-indicator={lesson.id}
+              aria-hidden="true"
             >
-              <span class="lesson-index">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span class="lesson-title">{lesson.title}</span>
-              <span
-                class="completion-dot"
-                data-progress-indicator={lesson.id}
-                aria-hidden="true"
-              >
-                <span />
-              </span>
-            </a>
-          </li>
-        ))
-      }
+              <span />
+            </span>
+          </a>
+        </li>
+      ))}
     </ol>
   </nav>
 </aside>
 
 <style>
   .sidebar {
+    align-self: stretch;
     min-width: 0;
     padding: 1.8rem 1.1rem 2rem 0;
+    border-right: 1px solid var(--training-border);
   }
 
   .sidebar-heading {
     padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--training-border);
+  }
+
+  .eyebrow {
+    color: var(--training-accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
   }
 
   h2 {
@@ -75,10 +83,32 @@ const { courseTitle, lessons, activeLessonId } = Astro.props;
     gap: 0.5rem;
     min-height: 2.8rem;
     padding: 0.65rem 0.55rem;
+    border-left: 2px solid transparent;
+    color: var(--training-muted);
+    line-height: 1.45;
+    text-decoration: none;
+    transition:
+      color 140ms ease,
+      background-color 140ms ease,
+      border-color 140ms ease;
+  }
+
+  a:hover {
+    color: var(--training-primary-text);
+    background: var(--training-hover);
+  }
+
+  a[aria-current="page"] {
+    border-left-color: var(--training-accent);
+    color: var(--training-primary-text);
+    background: var(--training-selected);
+    font-weight: 600;
   }
 
   .lesson-index {
     padding-top: 0.08rem;
+    color: var(--training-muted);
+    font-size: 0.78rem;
   }
 
   .completion-dot {
@@ -88,18 +118,37 @@ const { courseTitle, lessons, activeLessonId } = Astro.props;
     width: 0.8rem;
     height: 0.8rem;
     margin-top: 0.12rem;
-    border: 1px solid;
+    border: 1px solid var(--training-border-strong);
     border-radius: 50%;
   }
 
+  .completion-dot span {
+    width: 0.36rem;
+    height: 0.36rem;
+    border-radius: 50%;
+    background: var(--training-complete);
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      opacity 140ms ease,
+      transform 140ms ease;
+  }
+
   .completion-dot.is-complete {
-    border-width: 3px;
+    border-color: var(--training-complete);
+  }
+
+  .completion-dot.is-complete span {
+    opacity: 1;
+    transform: scale(1);
   }
 
   @media (max-width: 760px) {
     .sidebar {
       width: 100%;
       padding: 1rem 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--training-border);
     }
 
     .sidebar-heading {
