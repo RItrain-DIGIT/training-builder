@@ -1,26 +1,26 @@
 ---
 interface Props {
-  courseTitle: string;
-  courseHref: string;
+  moduleTitle: string;
+  moduleHref: string;
   lessonTitle: string;
-  coursesCatalogHref?: string;
+  modulesCatalogHref?: string;
 }
 
 const {
-  courseTitle,
-  courseHref,
+  moduleTitle,
+  moduleHref,
   lessonTitle,
-  coursesCatalogHref = "/",
+  modulesCatalogHref = "/",
 } = Astro.props;
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb navigation">
   <ol>
     <li>
-      <a href={coursesCatalogHref}>Courses</a>
+      <a href={modulesCatalogHref}>Modules</a>
     </li>
     <li>
-      <a href={courseHref}>{courseTitle}</a>
+      <a href={moduleHref}>{moduleTitle}</a>
     </li>
     <li aria-current="page">{lessonTitle}</li>
   </ol>

@@ -3,24 +3,24 @@ import { render } from "astro:content";
 import TrainingReader from "../../components/TrainingReader.astro";
 import MainLayout from "../../layouts/MainLayout.astro";
 import {
-  resolveCourseSlug,
-  resolveCourseTitle,
-  getCourseLessons,
+  resolveModuleSlug,
+  resolveModuleTitle,
+  getModuleLessons,
   getTrainingEntries,
   resolveLessonHref,
   resolveLessonSlug,
   resolveLessonTitle,
   createTrainingLinks,
   type TrainingEntry,
-} from "../../lib/trainings";
+} from "../../lib/training";
 
 export async function getStaticPaths() {
   const entries = await getTrainingEntries();
   return entries.map((entry) => {
-    const course = resolveCourseSlug(entry);
+    const module = resolveModuleSlug(entry);
     const lesson = resolveLessonSlug(entry);
     return {
-      params: { slug: `${course}/${lesson}` },
+      params: { slug: `${module}/${lesson}` },
       props: { entry },
     };
   });
@@ -28,25 +28,25 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props as { entry: TrainingEntry };
 const allEntries = await getTrainingEntries();
-const currentCourse = resolveCourseSlug(entry);
-const lessons = getCourseLessons(allEntries, currentCourse);
+const currentModule = resolveModuleSlug(entry);
+const lessons = getModuleLessons(allEntries, currentModule);
 const firstLesson = lessons[0] ?? entry;
 const title = resolveLessonTitle(entry);
-const courseName = resolveCourseTitle(entry);
+const moduleName = resolveModuleTitle(entry);
 const { Content, headings } = await render(entry);
 const outlineHeadings = headings
   .filter((heading) => heading.depth > 1 && heading.depth < 4)
   .map(({ depth, slug, text }) => ({ depth, slug, text }));
 const links = createTrainingLinks(lessons);
-const pageTitle = `${title} | ${courseName}`;
-const pageDescription = entry.data.description ?? entry.data.courseDescription ?? title;
+const pageTitle = `${title} | ${moduleName}`;
+const pageDescription = entry.data.description ?? entry.data.moduleDescription ?? title;
 ---
 
 <MainLayout title={pageTitle} description={pageDescription}>
     <TrainingReader
-      courseId={currentCourse}
-      courseTitle={courseName}
-      courseHref={resolveLessonHref(firstLesson)}
+      moduleId={currentModule}
+      moduleTitle={moduleName}
+      moduleHref={resolveLessonHref(firstLesson)}
       lessonId={entry.id}
       lessonTitle={title}
       lessons={links}

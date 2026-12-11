@@ -1,8 +1,8 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 
-// TODO: VFS-14122 Refactor to envelope class with initialized course, lesson slugs, etc.,
-// instead of resolving them by external functions lik resolveCourseSlug.
-export type TrainingEntry = CollectionEntry<"trainings">;
+// TODO: VFS-14122 Refactor to envelope class with initialized module, lesson slugs, etc.,
+// instead of resolving them by external functions lik resolveModuleSlug.
+export type TrainingEntry = CollectionEntry<"training">;
 
 export interface TrainingLink {
   id: string;
@@ -16,7 +16,7 @@ export interface OutlineHeading {
   text: string;
 }
 
-export function resolveCourseSlug(entry: TrainingEntry): string {
+export function resolveModuleSlug(entry: TrainingEntry): string {
   return entry.id.split("/")[0];
 }
 
@@ -26,7 +26,7 @@ export function resolveLessonSlug(entry: TrainingEntry): string {
 
 export function resolveLessonHref(entry: TrainingEntry): string {
   // TODO: VFS-14122 simplify: it should just get entry.id (or Lesson#slug)
-  return `/trainings/${resolveCourseSlug(entry)}/${resolveLessonSlug(entry)}/`;
+  return `/training/${resolveModuleSlug(entry)}/${resolveLessonSlug(entry)}/`;
 }
 
 export function resolveDisplayTitle(value: string): string {
@@ -42,7 +42,7 @@ export function resolveLessonTitle(entry: TrainingEntry): string {
 }
 
 export async function getTrainingEntries(): Promise<TrainingEntry[]> {
-  const entries = await getCollection("trainings");
+  const entries = await getCollection("training");
   return entries.sort((left, right) => {
     const orderDifference =
       (left.data.order ?? Number.MAX_SAFE_INTEGER) -
@@ -54,17 +54,17 @@ export async function getTrainingEntries(): Promise<TrainingEntry[]> {
   });
 }
 
-/** Filters training entries that matches course with given slug. */
-export function getCourseLessons(
+/** Filters training entries that matches module with given slug. */
+export function getModuleLessons(
   entries: TrainingEntry[],
   slug: string,
 ): TrainingEntry[] {
-  return entries.filter((entry) => resolveCourseSlug(entry) === slug);
+  return entries.filter((entry) => resolveModuleSlug(entry) === slug);
 }
 
-export function resolveCourseTitle(entry: TrainingEntry): string {
+export function resolveModuleTitle(entry: TrainingEntry): string {
   return (
-    entry.data.courseTitle ?? resolveDisplayTitle(resolveCourseSlug(entry))
+    entry.data.moduleTitle ?? resolveDisplayTitle(resolveModuleSlug(entry))
   );
 }
 

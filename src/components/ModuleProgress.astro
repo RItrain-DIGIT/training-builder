@@ -6,9 +6,9 @@ interface Props {
 const { total } = Astro.props;
 ---
 
-<div class="course-progress" aria-label="Course progress">
+<div class="module-progress" aria-label="Module progress">
   <div class="progress-copy">
-    <span>Course progress</span>
+    <span>Module progress</span>
     <span class="progress-count">
       <span data-progress-count>0</span> / {total}
     </span>
@@ -22,7 +22,7 @@ const { total } = Astro.props;
 </div>
 
 <style>
-  .course-progress {
+  .module-progress {
     display: grid;
     gap: 0.55rem;
     margin: 1rem 0 1.35rem;

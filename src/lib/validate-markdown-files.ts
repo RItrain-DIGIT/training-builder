@@ -26,7 +26,7 @@ export function validateMarkdownFiles(
 
     if (!relativePath.includes(sep)) {
       throw new Error(
-        `Invalid training file "${relativePath}": Markdown files must be inside a course directory.`,
+        `Invalid training file "${relativePath}": Markdown files must be inside a module directory.`,
       );
     }
   }

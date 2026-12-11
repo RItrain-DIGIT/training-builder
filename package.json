@@ -8,7 +8,7 @@
     ".": "./src/components/index.ts",
     "./components": "./src/components/index.ts",
     "./components/*": "./src/components/*.astro",
-    "./trainings": "./src/lib/trainings.ts",
+    "./training": "./src/lib/training.ts",
     "./validate-markdown-files": "./src/lib/validate-markdown-files.ts"
   },
   "files": [

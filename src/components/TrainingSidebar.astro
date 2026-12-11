@@ -1,22 +1,22 @@
 ---
-import CourseProgress from "./CourseProgress.astro";
-import type { TrainingLink } from "../lib/trainings";
+import ModuleProgress from "./ModuleProgress.astro";
+import type { TrainingLink } from "../lib/training";
 
 interface Props {
-  courseTitle: string;
+  moduleTitle: string;
   lessons: TrainingLink[];
   activeLessonId: string;
 }
 
-const { courseTitle, lessons, activeLessonId } = Astro.props;
+const { moduleTitle, lessons, activeLessonId } = Astro.props;
 ---
 
-<aside class="sidebar" aria-label="Course navigation">
+<aside class="sidebar" aria-label="Module navigation">
   <div class="sidebar-heading">
-    <span class="eyebrow">Course contents</span>
-    <h2>{courseTitle}</h2>
+    <span class="eyebrow">Module contents</span>
+    <h2>{moduleTitle}</h2>
   </div>
-  <CourseProgress total={lessons.length} />
+  <ModuleProgress total={lessons.length} />
   <nav aria-label="Lessons">
     <ol>
       {lessons.map((lesson, index) => (

@@ -4,31 +4,31 @@ import TrainingCompletion from "./TrainingCompletion.astro";
 import TrainingLessonNavigation from "./TrainingLessonNavigation.astro";
 import TrainingOutline from "./TrainingOutline.astro";
 import TrainingSidebar from "./TrainingSidebar.astro";
-import type { OutlineHeading, TrainingLink } from "../lib/trainings";
+import type { OutlineHeading, TrainingLink } from "../lib/training";
 
 // TODO: VFS-14122 change name of this component, maybe LessonPage? TrainingPage?
 
 interface Props {
-  courseId: string;
-  courseTitle: string;
-  courseHref: string;
+  moduleId: string;
+  moduleTitle: string;
+  moduleHref: string;
   lessonId: string;
   lessonTitle: string;
   lessons: TrainingLink[];
   headings: OutlineHeading[];
-  coursesCatalogHref?: string;
+  modulesCatalogHref?: string;
   outlineHidden?: boolean;
 }
 
 const {
-  courseId,
-  courseTitle,
-  courseHref,
+  moduleId,
+  moduleTitle,
+  moduleHref,
   lessonId,
   lessonTitle,
   lessons,
   headings,
-  coursesCatalogHref = "/",
+  modulesCatalogHref = "/",
   outlineHidden = false,
 } = Astro.props;
 const activeIndex = lessons.findIndex((lesson) => lesson.id === lessonId);
@@ -36,25 +36,25 @@ const previousLesson = activeIndex > 0 ? lessons[activeIndex - 1] : undefined;
 const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
 ---
 
-<training-progress data-course-id={courseId}>
+<training-progress data-module-id={moduleId}>
   <div class="reader">
     <header class="topbar">
       <TrainingBreadcrumbs
-        {courseTitle}
-        {courseHref}
+        {moduleTitle}
+        {moduleHref}
         {lessonTitle}
-        {coursesCatalogHref}
+        {modulesCatalogHref}
       />
     </header>
 
     <div class={`columns ${outlineHidden ? "columns--without-outline" : ""}`}>
-      <!-- TODO: VFS-14122 change name of this component, maybe CourseSidebar? -->
-      <TrainingSidebar {courseTitle} {lessons} activeLessonId={lessonId} />
+      <!-- TODO: VFS-14122 change name of this component, maybe ModuleSidebar? -->
+      <TrainingSidebar {moduleTitle} {lessons} activeLessonId={lessonId} />
 
       <main class="lesson">
         <header class="lesson-heading">
           <p class="lesson-kicker">
-            {courseTitle}
+            {moduleTitle}
             <span>/</span> Lesson {String(activeIndex + 1).padStart(2, "0")}
           </p>
           <h1>{lessonTitle}</h1>
@@ -281,13 +281,13 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
       )
         return;
 
-      const courseId = this.getAttribute("data-course-id");
+      const moduleId = this.getAttribute("data-module-id");
       const lessonId = checkbox.getAttribute("data-lesson-id");
-      if (!courseId || !lessonId) return;
+      if (!moduleId || !lessonId) return;
 
       const progress = this.readProgress();
-      progress[courseId] ??= {};
-      progress[courseId][lessonId] = checkbox.checked;
+      progress[moduleId] ??= {};
+      progress[moduleId][lessonId] = checkbox.checked;
 
       try {
         localStorage.setItem(progressStorageKey, JSON.stringify(progress));
@@ -337,10 +337,10 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
     }
 
     renderProgress() {
-      const courseId = this.getAttribute("data-course-id");
-      if (!courseId) return;
+      const moduleId = this.getAttribute("data-module-id");
+      if (!moduleId) return;
 
-      const courseProgress = (this.readProgress()[courseId] ?? {}) as Record<
+      const moduleProgress = (this.readProgress()[moduleId] ?? {}) as Record<
         string,
         boolean
       >;
@@ -355,13 +355,13 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
         ),
       ];
       const completedCount = lessonIds.filter(
-        (id) => courseProgress[id],
+        (id) => moduleProgress[id],
       ).length;
       const checkbox = this.querySelector("[data-lesson-completion]");
 
       if (checkbox instanceof HTMLInputElement) {
         const lessonId = checkbox.getAttribute("data-lesson-id");
-        checkbox.checked = lessonId ? Boolean(courseProgress[lessonId]) : false;
+        checkbox.checked = lessonId ? Boolean(moduleProgress[lessonId]) : false;
       }
 
       const indicators = Array.from(
@@ -375,7 +375,7 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
         if (lessonId)
           indicator?.classList.toggle(
             "is-complete",
-            Boolean(courseProgress[lessonId]),
+            Boolean(moduleProgress[lessonId]),
           );
       }
 

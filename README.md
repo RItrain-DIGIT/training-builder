@@ -1,28 +1,28 @@
 # Training Builder
 
-Astro app that builds a static course site from Markdown files, plus reusable Astro components for embedding a course reader in another Astro project.
+Astro app that builds a static training site from Markdown files, plus reusable Astro components for embedding a training modules reader in another Astro project.
 
-## Run the course site
+## Run the training site
 
-By default, the builder reads Markdown from `../onedata-materials`. Point `TRAININGS_DIR` at any directory containing one subdirectory per course:
+Point `TRAINING_DIR` at any directory containing one subdirectory per training module:
 
 ```sh
-TRAININGS_DIR=../onedata-materials npm run build
+TRAINING_DIR=../onedata-materials npm run build
 ```
 
 The development server can be started with:
 
 ```sh
-TRAININGS_DIR=../onedata-materials npx astro dev --background
+TRAINING_DIR=../onedata-materials npx astro dev --background
 ```
 
 Inter is loaded from Google Fonts by default. An optional `style.css` file in the
-root of `TRAININGS_DIR` is loaded after the Inter stylesheet, so it can override
+root of `TRAINING_DIR` is loaded after the Inter stylesheet, so it can override
 the default styles. Override the font with `--training-font`, for example
 `:root { --training-font: "My Font", sans-serif; }`. Inter's WOFF2 files are not
 preloaded and are requested only when the active styles use Inter.
 
-A course folder is the URL slug. Each Markdown file inside it becomes a lesson, and nested folders are supported:
+A module folder is the URL slug. Each Markdown file inside it becomes a lesson, and nested folders are supported:
 
 ```text
 materials/
@@ -35,13 +35,13 @@ materials/
     exercises/branches.md
 ```
 
-Optional frontmatter fields are `title`, `description`, `courseTitle`, `courseDescription`, and numeric `order`:
+Optional frontmatter fields are `title`, `description`, `moduleTitle`, `moduleDescription`, and numeric `order`:
 
 ```md
 ---
 title: Introduction
-courseTitle: Astro Basics
-courseDescription: Build a site with Astro.
+moduleTitle: Astro Basics
+moduleDescription: Build a site with Astro.
 order: 1
 ---
 
@@ -50,7 +50,7 @@ order: 1
 Lesson content goes here.
 ```
 
-Lessons are published at `/trainings/<course>/<lesson>/`. Without a `title`, the lesson title is derived from its filename. For Markdown files directly at the configured root, the course slug is `course`.
+Lessons are published at `/training/<module>/<lesson>/`. Without a `title`, the lesson title is derived from its filename. Markdown files at the configured root are rejected; place each lesson inside a module directory.
 
 ## Reuse the components
 
@@ -76,22 +76,22 @@ const headings = [{ depth: 2, slug: 'first-steps', text: 'First steps' }];
 <html lang="en">
   <body>
     <TrainingReader
-      courseId="astro-basics"
-      courseTitle="Astro Basics"
-      courseHref="/learn/intro/"
+      moduleId="astro-basics"
+      moduleTitle="Astro Basics"
+      moduleHref="/learn/intro/"
       lessonId="astro-basics/intro"
       lessonTitle="Introduction"
       {lessons}
       {headings}
     >
       <h2 id="first-steps">First steps</h2>
-      <p>Rendered course content goes here.</p>
+      <p>Rendered lesson content goes here.</p>
     </TrainingReader>
   </body>
 </html>
 ```
 
-The reader composes `TrainingBreadcrumbs`, `TrainingSidebar`, `CourseProgress`, `TrainingCompletion`, and `TrainingOutline`. They are also exported individually from `training-builder/components`. Completion state is stored per course and lesson in the browser's `localStorage`; no account or server is required.
+The reader composes `TrainingBreadcrumbs`, `TrainingSidebar`, `ModuleProgress`, `TrainingCompletion`, and `TrainingOutline`. They are also exported individually from `training-builder/components`. Completion state is stored per module and lesson in the browser's `localStorage`; no account or server is required.
 
 The components use scoped Astro styles and can be themed from the training root's
 `style.css` with inherited CSS variables:
@@ -135,7 +135,7 @@ For example:
 ## Astro content collection
 
 When using the components in an Astro app, the host app owns its content
-collection, routes, and page layout. Define a collection named `trainings` so
+collection, routes, and page layout. Define a collection named `training` so
 the app can load Markdown lessons with Astro's content API. For example, add
 this to `src/content.config.ts`:
 
@@ -144,51 +144,51 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const trainings = defineCollection({
+const training = defineCollection({
   loader: glob({
-    base: './src/content/trainings',
+    base: './src/content/training-materials',
     pattern: '**/*.md',
     generateId: ({ entry }) => entry.replace(/\.md$/, ''),
   }),
   schema: z.object({
     title: z.string().optional(),
     description: z.string().optional(),
-    courseTitle: z.string().optional(),
-    courseDescription: z.string().optional(),
+    moduleTitle: z.string().optional(),
+    moduleDescription: z.string().optional(),
     order: z.number().optional(),
   }),
 });
 
-export const collections = { trainings };
+export const collections = { training };
 ```
 
-Organize files so their paths identify the course and lesson, for example
-`src/content/trainings/astro-basics/intro.md`. The ID generated above will be
-`astro-basics/intro`; a file named `index.md` keeps the `index` lesson segment
-(for example, `astro-basics/index`). The reader uses these IDs to distinguish
-courses and lessons. The frontmatter fields are optional; without `title`, the
-lesson title is derived from its filename.
+Organize files so their paths identify the module and lesson, for example
+`src/content/training-materials/astro-basics/intro.md`. The ID generated above will be
+`astro-basics/intro`. The reader uses these IDs to distinguish modules and
+lessons.
 
-In your own Astro routes, use `getCollection('trainings')` to load entries and
+<!-- TODO: VFS-14122 describe markdown file and frontmatter -->
+
+In your own Astro routes, use `getCollection('training')` to load entries and
 Astro's `render(entry)` to get the rendered content and headings. Build lesson
-links for your app's URL structure and pass the current lesson, course details,
+links for your app's URL structure and pass the current lesson, module details,
 navigation links, and headings to `TrainingReader`, placing the rendered
 content in its default slot as shown above. This keeps content loading and
 routing in your app while reusing the reader UI from this package.
 
-The package also exports helpers and types for the `trainings` collection from
-`training-builder/trainings`. For example:
+The package also exports helpers and types for the `training` collection from
+`training-builder/training`. For example:
 
 ```ts
 import {
-  getCourseLessons,
+  getModuleLessons,
   getTrainingEntries,
-  resolveCourseSlug,
-} from 'training-builder/trainings';
+  resolveModuleSlug,
+} from 'training-builder/training';
 
 const entries = await getTrainingEntries();
-const courseSlug = resolveCourseSlug(entries[0]);
-const lessons = getCourseLessons(entries, courseSlug);
+const moduleSlug = resolveModuleSlug(entries[0]);
+const lessons = getModuleLessons(entries, moduleSlug);
 ```
 
 Validate a training content directory with `training-builder/validate-markdown-files`:
@@ -196,8 +196,8 @@ Validate a training content directory with `training-builder/validate-markdown-f
 ```ts
 import { validateMarkdownFiles } from 'training-builder/validate-markdown-files';
 
-validateMarkdownFiles('./src/content/trainings');
+validateMarkdownFiles('./src/content/training');
 ```
 
-The directory must contain a subdirectory for each course. Markdown files at
+The directory must contain a subdirectory for each module. Markdown files at
 the root and files named `index.md` are rejected.

@@ -5,17 +5,17 @@ import { basename, resolve } from "node:path";
 import { existsSync, lstatSync, realpathSync } from "node:fs";
 import { validateMarkdownFiles } from "./lib/validate-markdown-files";
 
-/** Relative or absolute trainings directory path from env. */
-const trainingsDirArg = process.env.TRAININGS_DIR;
+/** Relative or absolute training directory path from env. */
+const trainingDirArg = process.env.TRAINING_DIR;
 
-if (!trainingsDirArg) {
-  console.error("TRAININGS_DIR env variable must be set and be non-empty");
+if (!trainingDirArg) {
+  console.error("TRAINING_DIR env variable must be set and be non-empty");
   process.exit(1);
 }
 
 // process.cwd() resolves symlinks; PWD keeps the path as seen by the shell.
 const cwd = process.env.PWD ?? process.cwd();
-const trainingDirectory = resolve(cwd, trainingsDirArg);
+const trainingDirectory = resolve(cwd, trainingDirArg);
 const projectDirectory = basename(cwd);
 
 if (!existsSync(trainingDirectory)) {
@@ -32,13 +32,13 @@ const isProjectSymlink =
 
 if (isProjectSymlink) {
   console.log(
-    "NOTE: The TRAININGS_DIR contains reference to training-builder directory. Its content will be ignored.",
+    "NOTE: The TRAINING_DIR contains reference to training-builder directory. Its content will be ignored.",
   );
 }
 
 validateMarkdownFiles(trainingDirectory);
 
-const trainings = defineCollection({
+const training = defineCollection({
   loader: glob({
     base: trainingDirectory,
     pattern: [
@@ -49,10 +49,10 @@ const trainings = defineCollection({
   schema: z.object({
     title: z.string().optional(),
     description: z.string().optional(),
-    courseTitle: z.string().optional(),
-    courseDescription: z.string().optional(),
+    moduleTitle: z.string().optional(),
+    moduleDescription: z.string().optional(),
     order: z.number().optional(),
   }),
 });
 
-export const collections = { trainings };
+export const collections = { training };

@@ -2,7 +2,7 @@
 title: Introduction to RItrain-DIGIT Training Builder
 ---
 
-Hello world. This is landing page of example course.
+Hello world. This is landing page of example module.
 
 ## Headers
 

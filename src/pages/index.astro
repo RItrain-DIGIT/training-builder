@@ -2,41 +2,41 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import {
   getTrainingEntries,
-  resolveCourseSlug,
-  resolveCourseTitle,
-  getCourseLessons,
+  resolveModuleSlug,
+  resolveModuleTitle,
+  getModuleLessons,
   resolveLessonHref,
-} from "../lib/trainings.ts";
+} from "../lib/training.ts";
 
-// TODO: VFS-14122 Courses catalog should be reusable in training-builder and homepage;
+// TODO: VFS-14122 Modules catalog should be reusable in training-builder and homepage;
 // remove code redundancy
 
 const entries = await getTrainingEntries();
-const courseSlugs = [...new Set(entries.map(resolveCourseSlug))];
-// TODO: VFS-14122 Add Course type/class also for homepage
-const courses = courseSlugs.map((slug) => {
-  const lessons = getCourseLessons(entries, slug);
+const moduleSlugs = [...new Set(entries.map(resolveModuleSlug))];
+// TODO: VFS-14122 Add Module type/class also for homepage
+const modules = moduleSlugs.map((slug) => {
+  const lessons = getModuleLessons(entries, slug);
   const firstLesson = lessons[0];
   return {
-    title: resolveCourseTitle(firstLesson),
+    title: resolveModuleTitle(firstLesson),
     description:
-      firstLesson.data.courseDescription ??
+      firstLesson.data.moduleDescription ??
       firstLesson.data.description ??
-      "A course built from Markdown materials.",
+      "A module built from Markdown materials.",
     lessonCount: lessons.length,
     href: resolveLessonHref(firstLesson),
   };
 });
-const pageTitle = "Training courses";
-const pageDescription = "Catalogue of training courses";
+const pageTitle = "Training modules";
+const pageDescription = "Catalogue of training modules";
 ---
 
 <!-- TODO: VFS-14122 support for yml configuration file for project: title, description, footer -->
 <MainLayout title={pageTitle} description={pageDescription}>
   <header class="topbar">
     <span class="topbar-label">Training library</span>
-    <span class="course-total">
-      COURSES / {String(courses.length).padStart(2, "0")}
+    <span class="module-total">
+      MODULES / {String(modules.length).padStart(2, "0")}
     </span>
   </header>
 
@@ -45,31 +45,31 @@ const pageDescription = "Catalogue of training courses";
       <p class="eyebrow">
         Learning <span> / </span> Materials
       </p>
-      <h1 id="page-title">Training courses</h1>
-      <p class="intro-copy">Choose a course and learn at your own pace.</p>
+      <h1 id="page-title">Training modules</h1>
+      <p class="intro-copy">Choose a module and learn at your own pace.</p>
     </section>
 
-    <section class="catalog" aria-label="Available courses">
+    <section class="catalog" aria-label="Available modules">
       <div class="catalog-heading">
-        <span>Course</span>
+        <span>Module</span>
         <span>Overview</span>
         <span></span>
       </div>
-      {courses.length ? (
-        courses.map((course, index) => (
-          <a class="course-row" href={course.href}>
-            <span class="course-number">
+      {modules.length ? (
+        modules.map((module, index) => (
+          <a class="module-row" href={module.href}>
+            <span class="module-number">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span class="course-info">
-              <strong>{course.title}</strong>
-              <span>{course.description}</span>
+            <span class="module-info">
+              <strong>{module.title}</strong>
+              <span>{module.description}</span>
             </span>
             <span class="lesson-count">
-              {course.lessonCount}{" "}
-              {`lesson${course.lessonCount === 1 ? "" : "s"}`}
+              {module.lessonCount}{" "}
+              {`lesson${module.lessonCount === 1 ? "" : "s"}`}
             </span>
-            <span class="course-action" aria-hidden="true">
+            <span class="module-action" aria-hidden="true">
               {/* TODO: VFS-14122 arrow right icon? because -> is dependent on ligatures */}
               -&gt;
             </span>
@@ -77,8 +77,8 @@ const pageDescription = "Catalogue of training courses";
         ))
       ) : (
         <p class="empty">
-          No Markdown files found. Set <code>TRAININGS_DIR</code> to the
-          directory containing your courses.
+          No Markdown files found. Set <code>TRAINING_DIR</code> to the
+          directory containing your modules.
         </p>
       )}
     </section>
@@ -112,7 +112,7 @@ const pageDescription = "Catalogue of training courses";
     font-weight: 600;
   }
 
-  .course-total {
+  .module-total {
     margin-left: auto;
     color: var(--training-muted);
     font-size: 0.78rem;
@@ -173,7 +173,7 @@ const pageDescription = "Catalogue of training courses";
     grid-column: 3;
   }
 
-  .course-row {
+  .module-row {
     display: grid;
     grid-template-columns: 3rem minmax(0, 1fr) 8rem 2rem;
     align-items: center;
@@ -186,33 +186,33 @@ const pageDescription = "Catalogue of training courses";
     transition: background-color 140ms ease;
   }
 
-  .course-row:hover {
+  .module-row:hover {
     background: var(--training-hover);
   }
 
-  .course-number,
+  .module-number,
   .lesson-count {
     color: var(--training-muted);
     font-size: 0.82rem;
   }
 
-  .course-info {
+  .module-info {
     display: grid;
     gap: 0.4rem;
   }
 
-  .course-info strong {
+  .module-info strong {
     color: var(--training-primary-text);
     font-size: 1.08rem;
     font-weight: 600;
   }
 
-  .course-info > span {
+  .module-info > span {
     color: var(--training-muted);
     font-size: 0.9rem;
   }
 
-  .course-action {
+  .module-action {
     color: var(--training-accent);
     text-align: right;
   }
@@ -246,7 +246,7 @@ const pageDescription = "Catalogue of training courses";
       display: none;
     }
 
-    .course-row {
+    .module-row {
       grid-template-columns: 2rem minmax(0, 1fr) 2rem;
       gap: 0.6rem;
       min-height: 6rem;
@@ -258,7 +258,7 @@ const pageDescription = "Catalogue of training courses";
       grid-row: 2;
     }
 
-    .course-action {
+    .module-action {
       grid-column: 3;
       grid-row: 1 / span 2;
     }

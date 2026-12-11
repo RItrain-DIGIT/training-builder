@@ -1,4 +1,4 @@
-export { default as CourseProgress } from "./CourseProgress.astro";
+export { default as ModuleProgress } from "./ModuleProgress.astro";
 export { default as TrainingBreadcrumbs } from "./TrainingBreadcrumbs.astro";
 export { default as TrainingCompletion } from "./TrainingCompletion.astro";
 export { default as TrainingLessonNavigation } from "./TrainingLessonNavigation.astro";
