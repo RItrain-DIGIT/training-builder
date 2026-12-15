@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 
-const trainingsDir = process.env["TRAININGS_DIR"];
+const trainingsDir = process.env["TRAINING_DIR"];
 
 const allowedDirs = trainingsDir ? [trainingsDir] : [];
 
