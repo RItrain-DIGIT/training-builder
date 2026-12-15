@@ -1,0 +1,143 @@
+---
+import type { TrainingModule } from "../lib/training";
+
+interface Props {
+  modules: TrainingModule[];
+}
+
+const { modules } = Astro.props;
+---
+
+<section class="training-catalog" aria-label="Available modules">
+  {
+    modules.length ? (
+      <>
+        <div class="catalog-heading" aria-hidden="true">
+          <span>Module</span>
+          <span>Lessons</span>
+        </div>
+        {modules.map((module, index) => (
+          <a class="module-row" href={module.href}>
+            <span class="module-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span class="module-info">
+              <strong>{module.title}</strong>
+              {module.description && <span>{module.description}</span>}
+            </span>
+            <span class="lesson-count">
+              {module.lessonCount}{" "}
+              {`lesson${module.lessonCount === 1 ? "" : "s"}`}
+            </span>
+            <span class="module-action" aria-hidden="true">
+              &rarr;
+            </span>
+          </a>
+        ))}
+      </>
+    ) : (
+      <p class="catalog-empty">
+        <slot>No training modules available. See README.md for guide.</slot>
+      </p>
+    )
+  }
+</section>
+
+<style is:global>
+  .training-catalog {
+    padding-top: 2rem;
+    border-bottom: 1px solid var(--training-border);
+  }
+
+  .training-catalog .catalog-heading,
+  .training-catalog .module-row {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) 8rem 2rem;
+    gap: 1rem;
+  }
+
+  .training-catalog .catalog-heading {
+    padding: 0 1rem 0.75rem;
+    color: var(--training-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .training-catalog .catalog-heading span:first-child {
+    grid-column: 2;
+  }
+
+  .training-catalog .module-row {
+    align-items: center;
+    min-height: 7rem;
+    padding: 1.2rem 1rem;
+    border-top: 1px solid var(--training-border);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 140ms ease;
+  }
+
+  .training-catalog .module-row:hover,
+  .training-catalog .module-row:focus-visible {
+    background: var(--training-hover);
+  }
+
+  .training-catalog .module-number,
+  .training-catalog .lesson-count {
+    color: var(--training-muted);
+    font-size: 0.82rem;
+  }
+
+  .training-catalog .module-info {
+    display: grid;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .training-catalog .module-info strong {
+    color: var(--training-primary-text);
+    font-size: 1.08rem;
+    font-weight: 600;
+  }
+
+  .training-catalog .module-info > span {
+    color: var(--training-muted);
+    font-size: 0.9rem;
+  }
+
+  .training-catalog .module-action {
+    color: var(--training-accent);
+    text-align: right;
+  }
+
+  .training-catalog .catalog-empty {
+    margin: 0;
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--training-border);
+    color: var(--training-muted);
+  }
+
+  @media (max-width: 650px) {
+    .training-catalog .catalog-heading {
+      display: none;
+    }
+
+    .training-catalog .module-row {
+      grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+      gap: 0.6rem;
+      min-height: 6rem;
+      padding: 1rem 0.3rem;
+    }
+
+    .training-catalog .lesson-count {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .training-catalog .module-action {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+    }
+  }
+</style>

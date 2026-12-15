@@ -138,44 +138,103 @@ components in you Astro app for better integration.
 Install this repository as a local dependency in another Astro project. For
 example you can use it as a submodule and then import components from its directory.
 
-### Using components
+### Training catalog
 
-Import the reader and pass it the rendered Markdown plus navigation data. This lets a host
-project keep its own content loading, routes, and page shell:
+Import `TrainingCatalog` and build its `modules` property from the training entries. The
+optional second argument to `getTrainingModules` lets you generate links that match the
+host project's routes. By default, each module links to its first lesson.
 
 ```astro
 ---
-import TrainingReader from "../../../../training-builder/src/components/TrainingReader.astro";
+import TrainingCatalog from "../../../../training-builder/src/components/TrainingCatalog.astro";
+import {
+  getTrainingEntries,
+  getTrainingModules,
+} from "../../../../training-builder/src/lib/training";
 
-const lessons = [
-  { id: 'astro-basics/intro', title: 'Introduction', href: '/learn/intro/' },
-  { id: 'astro-basics/pages', title: 'Pages', href: '/learn/pages/' },
-];
-const headings = [{ depth: 2, slug: 'first-steps', text: 'First steps' }];
+const entries = await getTrainingEntries();
+const modules = getTrainingModules(entries, (entry) => `/learn/${entry.id}/`);
+---
+
+<html lang="en">
+  <body>
+    <main>
+      <h1>Training modules</h1>
+      <TrainingCatalog {modules} />
+    </main>
+  </body>
+</html>
+```
+
+### Lesson page
+
+For a lesson page, import `TrainingReader` and pass it the rendered Markdown plus
+navigation data. This lets the host project keep its own content loading, routes, and page
+shell:
+
+```astro
+---
+import { render } from "astro:content";
+import TrainingReader from "../../../../training-builder/src/components/TrainingReader.astro";
+import {
+  createTrainingLinks,
+  getModuleLessons,
+  getTrainingEntries,
+  resolveLessonHref,
+  resolveLessonSlug,
+  resolveLessonTitle,
+  resolveModuleSlug,
+  resolveModuleTitle,
+  type TrainingEntry,
+} from "../../../../training-builder/src/lib/training";
+
+export async function getStaticPaths() {
+  const entries = await getTrainingEntries();
+  return entries.map((entry) => ({
+    params: {
+      slug: `${resolveModuleSlug(entry)}/${resolveLessonSlug(entry)}`,
+    },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: TrainingEntry };
+const entries = await getTrainingEntries();
+const moduleId = resolveModuleSlug(entry);
+const moduleLessons = getModuleLessons(entries, moduleId);
+const firstLesson = moduleLessons[0] ?? entry;
+const lessonTitle = resolveLessonTitle(entry);
+const moduleTitle = resolveModuleTitle(entry);
+const lessons = createTrainingLinks(moduleLessons);
+const { Content, headings } = await render(entry);
+const outlineHeadings = headings
+  .filter((heading) => heading.depth > 1 && heading.depth < 4)
+  .map(({ depth, slug, text }) => ({ depth, slug, text }));
 ---
 
 <html lang="en">
   <body>
     <TrainingReader
-      moduleId="astro-basics"
-      moduleTitle="Astro Basics"
-      moduleHref="/learn/intro/"
-      lessonId="astro-basics/intro"
-      lessonTitle="Introduction"
+      moduleId={moduleId}
+      moduleTitle={moduleTitle}
+      moduleHref={resolveLessonHref(firstLesson)}
+      lessonId={entry.id}
+      lessonTitle={lessonTitle}
       {lessons}
-      {headings}
+      headings={outlineHeadings}
     >
-      <h2 id="first-steps">First steps</h2>
-      <p>Rendered lesson content goes here.</p>
+      <Content />
     </TrainingReader>
   </body>
 </html>
 ```
 
 The reader composes `TrainingBreadcrumbs`, `TrainingSidebar`, `ModuleProgress`,
-`TrainingCompletion`, and `TrainingOutline`. They are also exported individually from
-the builder project. Completion state is stored per module and lesson in the
-browser's `localStorage`; no account or server is required.
+`TrainingCompletion`, and `TrainingOutline`. They are also exported individually from the
+builder project.
+
+Completion state is stored per module and lesson in the browser's `localStorage`; no
+account or server is required.
 
 ### Astro content collection
 
@@ -184,15 +243,15 @@ routes, and page layout. Define a collection named `training` so the app can loa
 lessons with Astro's content API. For example, add this to `src/content.config.ts`:
 
 ```ts
-import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
-import { z } from 'astro/zod';
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
 const training = defineCollection({
   loader: glob({
-    base: './src/content/training-materials',
-    pattern: '**/*.md',
-    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+    base: "./src/content/training-materials",
+    pattern: "**/*.md",
+    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
   }),
   schema: z.object({
     title: z.string().optional(),
@@ -237,5 +296,5 @@ Validate a training content directory with `training-builder/validate-markdown-f
 ```ts
 import { validateMarkdownFiles } from "../../../../training-builder/src/lib/validate-markdown-files";
 
-validateMarkdownFiles('./src/content/training');
+validateMarkdownFiles("./src/content/training");
 ```

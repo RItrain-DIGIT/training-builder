@@ -10,6 +10,13 @@ export interface TrainingLink {
   href: string;
 }
 
+export interface TrainingModule {
+  title: string;
+  description?: string;
+  lessonCount: number;
+  href: string;
+}
+
 export interface OutlineHeading {
   depth: number;
   slug: string;
@@ -66,6 +73,24 @@ export function resolveModuleTitle(entry: TrainingEntry): string {
   return (
     entry.data.moduleTitle ?? resolveDisplayTitle(resolveModuleSlug(entry))
   );
+}
+
+export function getTrainingModules(
+  entries: TrainingEntry[],
+  resolveHref: (entry: TrainingEntry) => string = resolveLessonHref,
+): TrainingModule[] {
+  return [...new Set(entries.map(resolveModuleSlug))].map((moduleSlug) => {
+    const lessons = getModuleLessons(entries, moduleSlug);
+    const firstLesson = lessons[0];
+    return {
+      title: resolveModuleTitle(firstLesson),
+      description:
+        lessons.find((lesson) => lesson.data.moduleDescription)?.data
+          .moduleDescription ?? firstLesson.data.description,
+      lessonCount: lessons.length,
+      href: resolveHref(firstLesson),
+    };
+  });
 }
 
 export function createTrainingLinks(entries: TrainingEntry[]): TrainingLink[] {
