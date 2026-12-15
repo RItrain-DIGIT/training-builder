@@ -4,7 +4,8 @@ import { z } from "astro/zod";
 import { relative, resolve, sep } from "node:path";
 import { existsSync } from "node:fs";
 import {
-  findBuilderDirectories,
+  findIgnoredDirectories,
+  IGNORE_MARKER_FILE,
   validateMarkdownFiles,
 } from "./lib/validate-markdown-files";
 
@@ -25,26 +26,22 @@ if (!existsSync(trainingDirectoryPath)) {
   process.exit(1);
 }
 
-const internalBuilderPaths = findBuilderDirectories(trainingDirectoryPath, cwd);
+const ignoredPaths = findIgnoredDirectories(trainingDirectoryPath);
 
-if (internalBuilderPaths.length > 0) {
+if (ignoredPaths.length > 0) {
   console.log(
-    "NOTE: The TRAINING_DIR contains reference to training-builder directory. Its content will be ignored.",
+    `NOTE: Ignoring directories containing ${IGNORE_MARKER_FILE}: ${ignoredPaths.join(", ")}`,
   );
 }
 
-validateMarkdownFiles(
-  trainingDirectoryPath,
-  trainingDirectoryPath,
-  ...internalBuilderPaths,
-);
+validateMarkdownFiles(trainingDirectoryPath);
 
 const training = defineCollection({
   loader: glob({
     base: trainingDirectoryPath,
     pattern: [
       "**/*.md",
-      ...internalBuilderPaths.map(
+      ...ignoredPaths.map(
         (path) =>
           `!${relative(trainingDirectoryPath, path).split(sep).join("/")}/**`,
       ),
