@@ -102,6 +102,10 @@ Lesson content goes here.
 
 Note, that without a `title`, the lesson title is derived from its filename.
 
+Relative links to other Markdown files, such as `[Next lesson](./second.md#section)`,
+are converted to links to the corresponding training pages. Query strings and fragments
+are preserved. External links and links to nonexistent files are left unchanged.
+
 ### Styling
 
 The built site uses CSS styles, which can be overriden. By default, the site loads

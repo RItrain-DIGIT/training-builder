@@ -36,7 +36,7 @@ const previousLesson = activeIndex > 0 ? lessons[activeIndex - 1] : undefined;
 const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
 ---
 
-<training-progress data-module-id={moduleId}>
+<training-controller data-module-id={moduleId}>
   <div class="reader">
     <header class="topbar">
       <TrainingBreadcrumbs
@@ -69,29 +69,29 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
       {!outlineHidden && <TrainingOutline {headings} />}
     </div>
   </div>
-</training-progress>
+</training-controller>
 
 <style is:global>
-  training-progress {
+  training-controller {
     display: block;
     min-height: 100vh;
     color: var(--training-body);
     background: var(--training-background);
   }
 
-  training-progress .reader {
+  training-controller .reader {
     width: 100%;
     margin: 0 auto;
   }
 
-  training-progress .topbar {
+  training-controller .topbar {
     display: flex;
     align-items: center;
     padding: 0 max(1.5rem, calc((100vw - 1440px) / 2));
     border-bottom: 1px solid var(--training-border);
   }
 
-  training-progress .columns {
+  training-controller .columns {
     width: min(100% - 3rem, 1440px);
     min-height: calc(100vh - 3.75rem);
     margin: 0 auto;
@@ -104,23 +104,23 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
     align-items: start;
   }
 
-  training-progress .columns.columns--without-outline {
+  training-controller .columns.columns--without-outline {
     grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr);
     gap: clamp(1.5rem, 3vw);
   }
 
-  training-progress .lesson {
+  training-controller .lesson {
     min-width: 0;
     max-width: 52rem;
     padding: 3.1rem 0 4rem;
   }
 
-  training-progress .lesson-heading {
+  training-controller .lesson-heading {
     padding-bottom: 1.5rem;
     border-bottom: 1px solid var(--training-border);
   }
 
-  training-progress .lesson-kicker {
+  training-controller .lesson-kicker {
     margin: 0 0 0.85rem;
     color: var(--training-muted);
     font-size: 0.78rem;
@@ -128,129 +128,129 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
     text-transform: uppercase;
   }
 
-  training-progress .lesson-kicker span {
+  training-controller .lesson-kicker span {
     padding: 0 0.35rem;
   }
 
-  training-progress .lesson-heading h1 {
+  training-controller .lesson-heading h1 {
     margin: 0;
     color: var(--training-primary-text);
   }
 
-  training-progress .lesson-content {
+  training-controller .lesson-content {
     padding-top: 1.25rem;
     color: var(--training-body);
     line-height: 1.7;
   }
 
   @media (max-width: 1050px) {
-    training-progress .columns {
+    training-controller .columns {
       grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
     }
   }
 
   @media (max-width: 760px) {
-    training-progress .topbar {
+    training-controller .topbar {
       padding: 0 1rem;
     }
 
-    training-progress .columns {
+    training-controller .columns {
       width: min(100% - 2rem, 52rem);
     }
 
-    training-progress .columns {
+    training-controller .columns {
       display: flex;
       flex-direction: column;
       gap: 0;
     }
 
-    training-progress .sidebar,
-    training-progress .lesson {
+    training-controller .sidebar,
+    training-controller .lesson {
       width: 100%;
     }
 
-    training-progress .lesson {
+    training-controller .lesson {
       padding-top: 2rem;
     }
   }
 </style>
 
 <style is:global>
-  training-progress .lesson-content h2,
-  training-progress .lesson-content h3,
-  training-progress .lesson-content h4 {
+  training-controller .lesson-content h2,
+  training-controller .lesson-content h3,
+  training-controller .lesson-content h4 {
     scroll-margin-top: 1.5rem;
     color: var(--training-primary-text);
   }
 
-  training-progress .lesson-content h2 {
+  training-controller .lesson-content h2 {
     margin: 2.3rem 0 0.8rem;
   }
 
-  training-progress .lesson-content h3 {
+  training-controller .lesson-content h3 {
     margin: 1.8rem 0 0.6rem;
   }
 
-  training-progress .lesson-content p {
+  training-controller .lesson-content p {
     margin: 0.9rem 0;
   }
 
-  training-progress .lesson-content img {
+  training-controller .lesson-content img {
     display: block;
     max-width: 100%;
     height: auto;
     margin: 2rem auto;
   }
 
-  training-progress .lesson-content a {
+  training-controller .lesson-content a {
     color: var(--training-link);
   }
 
-  training-progress .lesson-content a:hover {
+  training-controller .lesson-content a:hover {
     color: var(--training-accent);
   }
 
-  training-progress .lesson-content code {
+  training-controller .lesson-content code {
     padding: 0.1em 0.3em;
     border-radius: 2px;
     color: var(--training-primary-text);
     background: var(--training-hover);
   }
 
-  training-progress .lesson-content pre {
+  training-controller .lesson-content pre {
     overflow-x: auto;
     padding: 1rem 1.15rem;
     border: 1px solid var(--training-border);
     background: var(--training-hover);
   }
 
-  training-progress .lesson-content pre code {
+  training-controller .lesson-content pre code {
     padding: 0;
     background: transparent;
   }
 
-  training-progress .lesson-content blockquote {
+  training-controller .lesson-content blockquote {
     margin: 1.5rem 0;
     padding: 0.15rem 1rem;
     border-left: 3px solid var(--training-accent);
     color: var(--training-muted);
   }
 
-  training-progress .lesson-content li + li {
+  training-controller .lesson-content li + li {
     margin-top: 0.35rem;
   }
 
   @media (max-width: 760px) {
-    training-progress .topbar .breadcrumbs {
+    training-controller .topbar .breadcrumbs {
       overflow: hidden;
     }
 
-    training-progress .topbar .breadcrumbs ol {
+    training-controller .topbar .breadcrumbs ol {
       overflow: hidden;
       white-space: nowrap;
     }
 
-    training-progress .topbar .breadcrumbs li:last-child {
+    training-controller .topbar .breadcrumbs li:last-child {
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -260,11 +260,10 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
 <script>
   const progressStorageKey = "training-builder:progress:v1";
 
-  class TrainingProgress extends HTMLElement {
+  class TrainingController extends HTMLElement {
     connectedCallback() {
       this.addEventListener("change", this.handleChange);
       window.addEventListener("storage", this.handleStorage);
-      this.rewriteMarkdownLinks();
       this.renderProgress();
     }
 
@@ -278,8 +277,9 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
       if (
         !(checkbox instanceof HTMLInputElement) ||
         !checkbox.hasAttribute("data-lesson-completion")
-      )
+      ) {
         return;
+      }
 
       const moduleId = this.getAttribute("data-module-id");
       const lessonId = checkbox.getAttribute("data-lesson-id");
@@ -298,31 +298,6 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
 
     handleStorage(event: StorageEvent) {
       if (event.key === progressStorageKey) this.renderProgress();
-    }
-
-    rewriteMarkdownLinks() {
-      const currentPath = window.location.pathname.replace(/\/$/, "");
-      const sourceUrl = new URL(`${currentPath}.md`, window.location.origin);
-
-      for (const link of Array.from(
-        this.querySelectorAll("a[href]"),
-      ) as HTMLAnchorElement[]) {
-        const href = link.getAttribute("href");
-        if (!href) continue;
-
-        const target = new URL(href, sourceUrl);
-        if (
-          target.origin !== window.location.origin ||
-          !target.pathname.endsWith(".md")
-        )
-          continue;
-
-        target.pathname = `${target.pathname.slice(0, -3)}/`;
-        link.setAttribute(
-          "href",
-          `${target.pathname}${target.search}${target.hash}`,
-        );
-      }
     }
 
     readProgress() {
@@ -393,7 +368,7 @@ const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
     }
   }
 
-  if (!customElements.get("training-progress")) {
-    customElements.define("training-progress", TrainingProgress);
+  if (!customElements.get("training-controller")) {
+    customElements.define("training-controller", TrainingController);
   }
 </script>
