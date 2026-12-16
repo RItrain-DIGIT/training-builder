@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 set -eu
 
 if [ "$#" -ne 1 ]; then
@@ -16,5 +16,6 @@ exec docker run --rm \
   --mount "type=bind,src=$project_dir,dst=/workspace" \
   --mount "type=bind,src=$materials_dir,dst=/materials,readonly" \
   --workdir /workspace \
+  --name="training-builder-${RANDOM}" \
   -it \
   node:24 sh -c 'npm install && npm run build'
