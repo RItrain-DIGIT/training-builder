@@ -1,7 +1,7 @@
 MIT License
 ===========
 
-    Copyright (C) 2026: Onedata (onedata.org)
+    Copyright (c) 2026-2029 Parties of the Ritrain-DIGIT Consortium
 
     Permission is hereby granted, free of charge, to any person
     obtaining a copy of this software and associated documentation
