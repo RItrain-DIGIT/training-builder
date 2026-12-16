@@ -1,0 +1,374 @@
+---
+import TrainingBreadcrumbs from "./TrainingBreadcrumbs.astro";
+import TrainingCompletion from "./TrainingCompletion.astro";
+import TrainingLessonNavigation from "./TrainingLessonNavigation.astro";
+import TrainingOutline from "./TrainingOutline.astro";
+import TrainingSidebar from "./TrainingSidebar.astro";
+import type { OutlineHeading, TrainingLink } from "../lib/training";
+
+// TODO: VFS-14122 change name of this component, maybe LessonPage? TrainingPage?
+
+interface Props {
+  moduleId: string;
+  moduleTitle: string;
+  moduleHref: string;
+  lessonId: string;
+  lessonTitle: string;
+  lessons: TrainingLink[];
+  headings: OutlineHeading[];
+  modulesCatalogHref?: string;
+  outlineHidden?: boolean;
+}
+
+const {
+  moduleId,
+  moduleTitle,
+  moduleHref,
+  lessonId,
+  lessonTitle,
+  lessons,
+  headings,
+  modulesCatalogHref = "/",
+  outlineHidden = false,
+} = Astro.props;
+const activeIndex = lessons.findIndex((lesson) => lesson.id === lessonId);
+const previousLesson = activeIndex > 0 ? lessons[activeIndex - 1] : undefined;
+const nextLesson = activeIndex >= 0 ? lessons[activeIndex + 1] : undefined;
+---
+
+<training-controller data-module-id={moduleId}>
+  <div class="reader">
+    <header class="topbar">
+      <TrainingBreadcrumbs
+        {moduleTitle}
+        {moduleHref}
+        {lessonTitle}
+        {modulesCatalogHref}
+      />
+    </header>
+
+    <div class={`columns ${outlineHidden ? "columns--without-outline" : ""}`}>
+      <!-- TODO: VFS-14122 change name of this component, maybe ModuleSidebar? -->
+      <TrainingSidebar {moduleTitle} {lessons} activeLessonId={lessonId} />
+
+      <main class="lesson">
+        <header class="lesson-heading">
+          <p class="lesson-kicker">
+            {moduleTitle}
+            <span>/</span> Lesson {String(activeIndex + 1).padStart(2, "0")}
+          </p>
+          <h1>{lessonTitle}</h1>
+        </header>
+        <article class="lesson-content prose">
+          <slot />
+        </article>
+        <TrainingCompletion {lessonId} />
+        <TrainingLessonNavigation {previousLesson} {nextLesson} />
+      </main>
+
+      {!outlineHidden && <TrainingOutline {headings} />}
+    </div>
+  </div>
+</training-controller>
+
+<style is:global>
+  training-controller {
+    display: block;
+    min-height: 100vh;
+    color: var(--training-body);
+    background: var(--training-background);
+  }
+
+  training-controller .reader {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  training-controller .topbar {
+    display: flex;
+    align-items: center;
+    padding: 0 max(1.5rem, calc((100vw - 1440px) / 2));
+    border-bottom: 1px solid var(--training-border);
+  }
+
+  training-controller .columns {
+    width: min(100% - 3rem, 1440px);
+    min-height: calc(100vh - 3.75rem);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr) minmax(
+        11rem,
+        14rem
+      );
+    gap: clamp(1.5rem, 3vw, 3.25rem);
+    align-items: start;
+  }
+
+  training-controller .columns.columns--without-outline {
+    grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw);
+  }
+
+  training-controller .lesson {
+    min-width: 0;
+    max-width: 52rem;
+    padding: 3.1rem 0 4rem;
+  }
+
+  training-controller .lesson-heading {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--training-border);
+  }
+
+  training-controller .lesson-kicker {
+    margin: 0 0 0.85rem;
+    color: var(--training-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  training-controller .lesson-kicker span {
+    padding: 0 0.35rem;
+  }
+
+  training-controller .lesson-heading h1 {
+    margin: 0;
+    color: var(--training-primary-text);
+  }
+
+  training-controller .lesson-content {
+    padding-top: 1.25rem;
+    color: var(--training-body);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 1050px) {
+    training-controller .columns {
+      grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    training-controller .topbar {
+      padding: 0 1rem;
+    }
+
+    training-controller .columns {
+      width: min(100% - 2rem, 52rem);
+    }
+
+    training-controller .columns {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    training-controller .sidebar,
+    training-controller .lesson {
+      width: 100%;
+    }
+
+    training-controller .lesson {
+      padding-top: 2rem;
+    }
+  }
+</style>
+
+<style is:global>
+  training-controller .lesson-content h2,
+  training-controller .lesson-content h3,
+  training-controller .lesson-content h4 {
+    scroll-margin-top: 1.5rem;
+    color: var(--training-primary-text);
+  }
+
+  training-controller .lesson-content h2 {
+    margin: 2.3rem 0 0.8rem;
+  }
+
+  training-controller .lesson-content h3 {
+    margin: 1.8rem 0 0.6rem;
+  }
+
+  training-controller .lesson-content p {
+    margin: 0.9rem 0;
+  }
+
+  training-controller .lesson-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 2rem auto;
+  }
+
+  training-controller .lesson-content a {
+    color: var(--training-link);
+  }
+
+  training-controller .lesson-content a:hover {
+    color: var(--training-accent);
+  }
+
+  training-controller .lesson-content code {
+    padding: 0.1em 0.3em;
+    border-radius: 2px;
+    color: var(--training-primary-text);
+    background: var(--training-hover);
+  }
+
+  training-controller .lesson-content pre {
+    overflow-x: auto;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--training-border);
+    background: var(--training-hover);
+  }
+
+  training-controller .lesson-content pre code {
+    padding: 0;
+    background: transparent;
+  }
+
+  training-controller .lesson-content blockquote {
+    margin: 1.5rem 0;
+    padding: 0.15rem 1rem;
+    border-left: 3px solid var(--training-accent);
+    color: var(--training-muted);
+  }
+
+  training-controller .lesson-content li + li {
+    margin-top: 0.35rem;
+  }
+
+  @media (max-width: 760px) {
+    training-controller .topbar .breadcrumbs {
+      overflow: hidden;
+    }
+
+    training-controller .topbar .breadcrumbs ol {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    training-controller .topbar .breadcrumbs li:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+</style>
+
+<script>
+  const progressStorageKey = "training-builder:progress:v1";
+
+  class TrainingController extends HTMLElement {
+    connectedCallback() {
+      this.addEventListener("change", this.handleChange);
+      window.addEventListener("storage", this.handleStorage);
+      this.renderProgress();
+    }
+
+    disconnectedCallback() {
+      this.removeEventListener("change", this.handleChange);
+      window.removeEventListener("storage", this.handleStorage);
+    }
+
+    handleChange(event: Event) {
+      const checkbox = event.target;
+      if (
+        !(checkbox instanceof HTMLInputElement) ||
+        !checkbox.hasAttribute("data-lesson-completion")
+      ) {
+        return;
+      }
+
+      const moduleId = this.getAttribute("data-module-id");
+      const lessonId = checkbox.getAttribute("data-lesson-id");
+      if (!moduleId || !lessonId) return;
+
+      const progress = this.readProgress();
+      progress[moduleId] ??= {};
+      progress[moduleId][lessonId] = checkbox.checked;
+
+      try {
+        localStorage.setItem(progressStorageKey, JSON.stringify(progress));
+      } catch {}
+
+      this.renderProgress();
+    }
+
+    handleStorage(event: StorageEvent) {
+      if (event.key === progressStorageKey) this.renderProgress();
+    }
+
+    readProgress() {
+      try {
+        const value = JSON.parse(
+          localStorage.getItem(progressStorageKey) ?? "{}",
+        );
+        return value && typeof value === "object" ? value : {};
+      } catch {
+        return {};
+      }
+    }
+
+    renderProgress() {
+      const moduleId = this.getAttribute("data-module-id");
+      if (!moduleId) return;
+
+      const moduleProgress = (this.readProgress()[moduleId] ?? {}) as Record<
+        string,
+        boolean
+      >;
+      const links = Array.from(
+        this.querySelectorAll("[data-progress-lesson]"),
+      ) as HTMLAnchorElement[];
+      const lessonIds = [
+        ...new Set(
+          links
+            .map((link) => link.getAttribute("data-progress-lesson"))
+            .filter((id): id is string => id !== null),
+        ),
+      ];
+      const completedCount = lessonIds.filter(
+        (id) => moduleProgress[id],
+      ).length;
+      const checkbox = this.querySelector("[data-lesson-completion]");
+
+      if (checkbox instanceof HTMLInputElement) {
+        const lessonId = checkbox.getAttribute("data-lesson-id");
+        checkbox.checked = lessonId ? Boolean(moduleProgress[lessonId]) : false;
+      }
+
+      const indicators = Array.from(
+        this.querySelectorAll("[data-progress-indicator]"),
+      ) as HTMLElement[];
+      for (const link of links) {
+        const lessonId = link.getAttribute("data-progress-lesson");
+        const indicator = indicators.find(
+          (item) => item.getAttribute("data-progress-indicator") === lessonId,
+        );
+        if (lessonId)
+          indicator?.classList.toggle(
+            "is-complete",
+            Boolean(moduleProgress[lessonId]),
+          );
+      }
+
+      for (const count of Array.from(
+        this.querySelectorAll("[data-progress-count]"),
+      ) as HTMLElement[]) {
+        count.textContent = String(completedCount);
+      }
+
+      for (const meter of Array.from(
+        this.querySelectorAll("[data-progress-meter]"),
+      ) as HTMLElement[]) {
+        if (meter instanceof HTMLProgressElement) meter.value = completedCount;
+      }
+    }
+  }
+
+  if (!customElements.get("training-controller")) {
+    customElements.define("training-controller", TrainingController);
+  }
+</script>

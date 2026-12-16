@@ -1,16 +1,124 @@
 ---
+import MainLayout from "../layouts/MainLayout.astro";
+import TrainingCatalog from "../components/TrainingCatalog.astro";
+import { getTrainingEntries, getTrainingModules } from "../lib/training.ts";
+
+const entries = await getTrainingEntries();
+const modules = getTrainingModules(entries);
+const pageTitle = "Training modules";
+const pageDescription = "Catalogue of training modules";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<!-- TODO: VFS-14122 support for yml configuration file for project: title, description, footer -->
+<MainLayout title={pageTitle} description={pageDescription}>
+  <header class="topbar">
+    <span class="topbar-label">Training library</span>
+    <span class="module-total">
+      MODULES / {String(modules.length).padStart(2, "0")}
+    </span>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">
+        Learning <span> / </span> Materials
+      </p>
+      <h1 id="page-title">Training modules</h1>
+      <p class="intro-copy">Choose a module and learn at your own pace.</p>
+    </section>
+
+    <TrainingCatalog {modules}>
+      No Markdown files found. Set <code>TRAINING_DIR</code> to the directory
+      containing your modules.
+    </TrainingCatalog>
+
+    <footer>
+      <span>Training Builder PoC</span>
+    </footer>
+  </main>
+</MainLayout>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(body) {
+    margin: 0;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 4.25rem;
+    padding: 0 max(2rem, calc((100vw - 1180px) / 2));
+    border-bottom: 1px solid var(--training-border);
+  }
+
+  .topbar-label {
+    color: var(--training-primary-text);
+    font-weight: 600;
+  }
+
+  .module-total {
+    margin-left: auto;
+    color: var(--training-muted);
+    font-size: 0.78rem;
+  }
+
+  main {
+    width: min(100% - 4rem, 1180px);
+    margin: 0 auto;
+  }
+
+  .intro {
+    padding: clamp(4rem, 10vw, 8rem) 0 3.5rem;
+    border-bottom: 1px solid var(--training-border);
+  }
+
+  .eyebrow {
+    color: var(--training-accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .eyebrow span {
+    color: var(--training-muted);
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--training-primary-text);
+  }
+
+  .intro-copy {
+    max-width: 35rem;
+    margin: 1.5rem 0 0;
+    color: var(--training-body);
+  }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 2rem 0 3rem;
+    color: var(--training-muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 650px) {
+    .topbar {
+      padding: 0 1rem;
+    }
+
+    main {
+      width: min(100% - 2rem, 1180px);
+    }
+
+    footer {
+      flex-direction: column;
+    }
+  }
+</style>

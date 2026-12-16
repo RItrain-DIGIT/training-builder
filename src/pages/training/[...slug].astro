@@ -1,0 +1,69 @@
+---
+import { render } from "astro:content";
+import TrainingReader from "../../components/TrainingReader.astro";
+import MainLayout from "../../layouts/MainLayout.astro";
+import {
+  resolveModuleSlug,
+  resolveModuleTitle,
+  getModuleLessons,
+  getTrainingEntries,
+  resolveLessonHref,
+  resolveLessonSlug,
+  resolveLessonTitle,
+  createTrainingLinks,
+  type TrainingEntry,
+} from "../../lib/training";
+
+export async function getStaticPaths() {
+  const entries = await getTrainingEntries();
+  return entries.map((entry) => {
+    const module = resolveModuleSlug(entry);
+    const lesson = resolveLessonSlug(entry);
+    return {
+      params: { slug: `${module}/${lesson}` },
+      props: { entry },
+    };
+  });
+}
+
+const { entry } = Astro.props as { entry: TrainingEntry };
+const allEntries = await getTrainingEntries();
+const currentModule = resolveModuleSlug(entry);
+const lessons = getModuleLessons(allEntries, currentModule);
+const firstLesson = lessons[0] ?? entry;
+const title = resolveLessonTitle(entry);
+const moduleName = resolveModuleTitle(entry);
+const { Content, headings } = await render(entry);
+const outlineHeadings = headings
+  .filter((heading) => heading.depth > 1 && heading.depth < 4)
+  .map(({ depth, slug, text }) => ({ depth, slug, text }));
+const links = createTrainingLinks(lessons);
+const pageTitle = `${title} | ${moduleName}`;
+const pageDescription = entry.data.description ?? title;
+---
+
+<MainLayout title={pageTitle} description={pageDescription}>
+  <TrainingReader
+    moduleId={currentModule}
+    moduleTitle={moduleName}
+    moduleHref={resolveLessonHref(firstLesson)}
+    lessonId={entry.id}
+    lessonTitle={title}
+    lessons={links}
+    headings={outlineHeadings}
+  >
+    <Content />
+  </TrainingReader>
+</MainLayout>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+</style>

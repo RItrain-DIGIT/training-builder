@@ -1,0 +1,52 @@
+---
+interface Props {
+  total: number;
+}
+
+const { total } = Astro.props;
+---
+
+<div class="module-progress" aria-label="Module progress">
+  <div class="progress-copy">
+    <span>Module progress</span>
+    <span class="progress-count">
+      <span data-progress-count>0</span> / {total}
+    </span>
+  </div>
+  <progress
+    data-progress-meter
+    max={total}
+    value="0"
+    aria-label="Completed lessons"></progress>
+</div>
+
+<style is:global>
+  .module-progress {
+    display: grid;
+    gap: 0.55rem;
+    margin: 1rem 0 1.35rem;
+    color: var(--training-muted);
+    font-size: 0.82rem;
+  }
+
+  .module-progress .progress-copy {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .module-progress .progress-count {
+    color: var(--training-primary-text);
+    font-weight: 600;
+  }
+
+  .module-progress progress {
+    display: block;
+    width: 100%;
+    height: 0.45rem;
+    accent-color: var(--training-accent);
+  }
+  .module-progress progress::-moz-progress-bar {
+    background-color: var(--training-accent);
+  }
+</style>

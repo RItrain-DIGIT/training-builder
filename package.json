@@ -1,17 +1,37 @@
 {
   "name": "training-builder",
   "type": "module",
-  "version": "0.0.1",
   "engines": {
     "node": ">=22.23.4"
   },
+  "exports": {
+    ".": "./src/components/index.ts",
+    "./components": "./src/components/index.ts",
+    "./components/*": "./src/components/*.astro",
+    "./training": "./src/lib/training.ts",
+    "./validate-markdown-files": "./src/lib/validate-markdown-files.ts"
+  },
+  "files": [
+    "src/components",
+    "src/lib",
+    "README.md"
+  ],
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro check && astro build",
     "preview": "astro preview",
+    "lint": "astro check",
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.14"
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@system76/satteri-relative-markdown-links": "^1.1.1",
+    "astro": "^7.4.14",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
   }
 }
