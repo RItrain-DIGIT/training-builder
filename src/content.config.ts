@@ -8,17 +8,17 @@ import {
   IGNORE_MARKER_FILE,
   validateMarkdownFiles,
 } from "./lib/validate-markdown-files";
+import { getTrainingDirectory, getWorkingDirectory } from "./lib/environment";
 
 /** Relative or absolute training directory path from env. */
-const trainingDirArg = process.env.TRAINING_DIR;
+const trainingDirArg = getTrainingDirectory();
 
 if (!trainingDirArg) {
   console.error("TRAINING_DIR env variable must be set and be non-empty");
   process.exit(1);
 }
 
-// process.cwd() resolves symlinks; PWD keeps the path as seen by the shell.
-const cwd = process.env.PWD ?? process.cwd();
+const cwd = getWorkingDirectory();
 const trainingDirectoryPath = resolve(cwd, trainingDirArg);
 
 if (!existsSync(trainingDirectoryPath)) {
@@ -50,8 +50,6 @@ const training = defineCollection({
   schema: z.object({
     title: z.string().optional(),
     description: z.string().optional(),
-    moduleTitle: z.string().optional(),
-    moduleDescription: z.string().optional(),
     order: z.number().optional(),
   }),
 });

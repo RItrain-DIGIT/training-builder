@@ -39,21 +39,21 @@ const outlineHeadings = headings
   .map(({ depth, slug, text }) => ({ depth, slug, text }));
 const links = createTrainingLinks(lessons);
 const pageTitle = `${title} | ${moduleName}`;
-const pageDescription = entry.data.description ?? entry.data.moduleDescription ?? title;
+const pageDescription = entry.data.description ?? title;
 ---
 
 <MainLayout title={pageTitle} description={pageDescription}>
-    <TrainingReader
-      moduleId={currentModule}
-      moduleTitle={moduleName}
-      moduleHref={resolveLessonHref(firstLesson)}
-      lessonId={entry.id}
-      lessonTitle={title}
-      lessons={links}
-      headings={outlineHeadings}
-    >
-      <Content />
-    </TrainingReader>
+  <TrainingReader
+    moduleId={currentModule}
+    moduleTitle={moduleName}
+    moduleHref={resolveLessonHref(firstLesson)}
+    lessonId={entry.id}
+    lessonTitle={title}
+    lessons={links}
+    headings={outlineHeadings}
+  >
+    <Content />
+  </TrainingReader>
 </MainLayout>
 
 <style is:global>

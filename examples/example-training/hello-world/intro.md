@@ -1,7 +1,5 @@
 ---
 title: Introduction to RItrain-DIGIT Training Builder
-moduleTitle: Building a training with RItrain-DIGIT
-moduleDescription: Learn how to build a training with RItrain-DIGIT toolkit. You can publish it at the Training Portal.
 order: 1
 ---
 

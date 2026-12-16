@@ -1,11 +1,12 @@
 import { statSync } from "node:fs";
 import { resolve } from "node:path";
+import { getTrainingDirectory, getWorkingDirectory } from "./environment";
 
 export function getTrainingStylesheetPath(): string | undefined {
-  const trainingDirectory = process.env.TRAINING_DIR;
+  const trainingDirectory = getTrainingDirectory();
   if (!trainingDirectory) return undefined;
 
-  const workingDirectory = process.env.PWD ?? process.cwd();
+  const workingDirectory = getWorkingDirectory();
   const stylesheetPath = resolve(
     workingDirectory,
     trainingDirectory,

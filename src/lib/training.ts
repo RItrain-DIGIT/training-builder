@@ -1,4 +1,9 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { z } from "astro/zod";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import YAML from "yaml";
+import { getTrainingDirectory, getWorkingDirectory } from "./environment";
 
 // TODO: VFS-14122 Refactor to envelope class with initialized module, lesson slugs, etc.,
 // instead of resolving them by external functions lik resolveModuleSlug.
@@ -15,6 +20,29 @@ export interface TrainingModule {
   description?: string;
   lessonCount: number;
   href: string;
+}
+
+const moduleConfigSchema = z.object({
+  title: z.string().optional(),
+  description: z.string().optional(),
+});
+
+type ModuleConfig = z.infer<typeof moduleConfigSchema>;
+
+function getModuleConfig(moduleSlug: string): ModuleConfig {
+  const trainingDirectory = getTrainingDirectory();
+  if (!trainingDirectory) return {};
+
+  const workingDirectory = getWorkingDirectory();
+  const configPath = resolve(
+    workingDirectory,
+    trainingDirectory,
+    moduleSlug,
+    "module.yaml",
+  );
+  if (!existsSync(configPath)) return {};
+
+  return moduleConfigSchema.parse(YAML.parse(readFileSync(configPath, "utf8")));
 }
 
 export interface OutlineHeading {
@@ -70,9 +98,8 @@ export function getModuleLessons(
 }
 
 export function resolveModuleTitle(entry: TrainingEntry): string {
-  return (
-    entry.data.moduleTitle ?? resolveDisplayTitle(resolveModuleSlug(entry))
-  );
+  const moduleSlug = resolveModuleSlug(entry);
+  return getModuleConfig(moduleSlug).title ?? resolveDisplayTitle(moduleSlug);
 }
 
 export function getTrainingModules(
@@ -82,11 +109,12 @@ export function getTrainingModules(
   return [...new Set(entries.map(resolveModuleSlug))].map((moduleSlug) => {
     const lessons = getModuleLessons(entries, moduleSlug);
     const firstLesson = lessons[0];
+    const moduleConfig = getModuleConfig(moduleSlug);
     return {
-      title: resolveModuleTitle(firstLesson),
-      description:
-        lessons.find((lesson) => lesson.data.moduleDescription)?.data
-          .moduleDescription ?? firstLesson.data.description,
+      title:
+        moduleConfig.title ??
+        resolveDisplayTitle(resolveModuleSlug(firstLesson)),
+      description: moduleConfig.description,
       lessonCount: lessons.length,
       href: resolveHref(firstLesson),
     };

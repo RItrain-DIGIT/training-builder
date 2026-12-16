@@ -70,9 +70,11 @@ lesson, and nested folders are supported:
 materials/
   style.css
   astro-basics/
+    module.yaml
     01-introduction.md
     02-pages.md
   git-workshop/
+    module.yaml
     setup.md
     exercises/branches.md
 ```
@@ -80,18 +82,25 @@ materials/
 The directory must contain a subdirectory for each module. Markdown files at the root and
 files named `index.md` are rejected (for some technical reasons).
 
+### Module configuration
+
+Add an optional `module.yaml` file to a module directory to configure its title and
+description. Without a title, the module title is derived from its directory name.
+
+```yaml
+title: Astro Basics
+description: Build a site with Astro.
+```
+
 ### Lesson file
 
 The lesson file is a regular Markdown file. Use second-level headings to build an outline.
 
-Optional frontmatter fields are `title`, `description`, `moduleTitle`,
-`moduleDescription`, and numeric `order`:
+Optional frontmatter fields are `title`, `description`, and numeric `order`:
 
 ```md
 ---
 title: Introduction
-moduleTitle: Astro Basics
-moduleDescription: Build a site with Astro.
 order: 1
 ---
 
@@ -260,8 +269,6 @@ const training = defineCollection({
   schema: z.object({
     title: z.string().optional(),
     description: z.string().optional(),
-    moduleTitle: z.string().optional(),
-    moduleDescription: z.string().optional(),
     order: z.number().optional(),
   }),
 });
